@@ -3,7 +3,8 @@
 The Lean 4 library `ChernoffProductNotes` with the formalisations accompanying two papers on
 Chernoff approximations of $C_0$-semigroups and a list of open problems. Topics: Remizov's
 Problem 30 on Chernoff approximations on $UC_b(\mathbb R)$ (an impossibility theorem for
-finite-reading schemes, the semigroup law of the Dyson semigroup, and the assembly layer of an
+finite-reading schemes, the Dyson semigroup as a $C_0$-semigroup on $UC_b(\mathbb R)$ with its
+semigroup law, Lipschitz smoothing and strong continuity, and the assembly layer of an
 exponential rate); identification of generators and of differential operators from Chernoff
 approximations (stability, Duhamel bias, exact rates, Neklyudov's inversion, numbers of test
 functions); and further results on Chernoff functions, Richardson extrapolation and splitting
@@ -13,7 +14,7 @@ schemes.
 
 | Paper | Lean modules cited |
 |---|---|
-| [Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients](papers/chernoff_problem30_rates.pdf) | `RemizovProblem30Core`, `RemizovProblem30HeatInputs`, `RemizovProblem30SemigroupLaw`, `RemizovProblem30ExpLayer`, ... |
+| [Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients](papers/chernoff_problem30_rates.pdf) | `RemizovProblem30Core`, `RemizovProblem30HeatInputs`, `RemizovProblem30SemigroupLaw`, `RemizovProblem30UCbSemigroup`, `RemizovProblem30ExpLayer`, ... |
 | [Identification of differential operators from Chernoff approximations](papers/inverse_chernoff_identification.pdf) | `InverseChernoffFullTheorem`, `InverseChernoffDuhamelBias`, `InverseChernoffQuantitativeNeklyudov`, ... |
 | [Two open problems in Chernoff approximation theory](papers/open_problems_chernoff_approximations.pdf) | |
 
@@ -28,6 +29,7 @@ is also available in two smaller repositories containing only the modules needed
 |---|---|
 | impossibility for finite-reading schemes | `RemizovProblem30HeatInputs.exists_ucb_coeff_not_rate_dense` |
 | semigroup law of the Dyson semigroup | `RemizovProblem30SemigroupLaw.heatSG_add` |
+| strong continuity of the Dyson semigroup on $UC_b(\mathbb R)$ | `RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero` |
 | exponential-depth assembly | `RemizovProblem30ExpLayer.one_step_assembly_exp` |
 | Lipschitz stability of identification | `ChernoffProductNotes.InverseChernoff.inverse_chernoff_stability` |
 | Duhamel expansion | `ChernoffProductNotes.InverseChernoffDuhamel.chernoff_power_duhamel_expansion` |
@@ -50,14 +52,14 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 2254 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 2316 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 ## Contents
 
 | Path | Description |
 |---|---|
-| `ChernoffProductNotes/` | Lean 4 library, 47 modules (namespace `ChernoffProductNotes`) |
+| `ChernoffProductNotes/` | Lean 4 library, 48 modules (namespace `ChernoffProductNotes`) |
 | `ChernoffProductNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `papers/` | the two papers and the list of open problems (`.tex`, `.pdf`) |

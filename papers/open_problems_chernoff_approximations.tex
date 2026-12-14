@@ -97,7 +97,14 @@ at finitely many (possibly adaptively chosen) points, then for every dense $D$ f
 the rate \tagLean{} (\lean{RemizovProblem30HeatInputs.exists_ucb_coeff_not_rate_dense}, for the
 semigroup constructed by the Dyson series; its identification with the generated $C_0$-semigroup
 is on paper). The semigroup law of this Dyson semigroup is also formalized \tagLean{}
-(\lean{RemizovProblem30SemigroupLaw.heatSG_add}).
+(\lean{RemizovProblem30SemigroupLaw.heatSG_add}), as are its global Lipschitz smoothing in $x$
+for $t>0$, hence invariance of $\UCb$, and its extension to a strongly continuous semigroup of
+bounded linear operators on $\UCb$ with norm at most $e^t$ \tagLean{}
+(\lean{RemizovProblem30UCbSemigroup.lipschitzWith_heatSG},
+\lean{RemizovProblem30UCbSemigroup.heatSGBounded_mem_ucb},
+\lean{RemizovProblem30UCbSemigroup.heatSGUCb_add},
+\lean{RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero}); only the identification of its
+generator with the closure of $\partial^2+c$ remains on paper.
 
 \begin{conjecture}[coefficient-dependent dense subspaces]\label{conj:6a}
 Let $S$ be a finite-reading Chernoff function for $L_c=\partial^2+c$ on $\UCb$, i.e.\ for each
