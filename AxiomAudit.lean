@@ -1935,6 +1935,28 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30ExpLayer.one_step_assembly_exp_offset
 #print axioms RemizovProblem30ExpLayer.pow_sub_mul_pow_div_factorial_le_exp
 
+-- RemizovProblem30Generator (20 declarations)
+#print axioms RemizovProblem30Generator.abs_heat_conv_sub_taylor_le
+#print axioms RemizovProblem30Generator.exists_duhamel_close
+#print axioms RemizovProblem30Generator.exists_dysonSum_close
+#print axioms RemizovProblem30Generator.exists_heatSG_generator_close
+#print axioms RemizovProblem30Generator.exists_heat_conv_close
+#print axioms RemizovProblem30Generator.exists_taylor_two
+#print axioms RemizovProblem30Generator.exists_ucb_coeff_not_rate_dense_with_generator
+#print axioms RemizovProblem30Generator.heatKernel_eq_gaussianPDFReal
+#print axioms RemizovProblem30Generator.integrable_gauss_iff
+#print axioms RemizovProblem30Generator.integrable_heatKernel
+#print axioms RemizovProblem30Generator.integrable_heatKernel_mul_id
+#print axioms RemizovProblem30Generator.integrable_heatKernel_mul_sq
+#print axioms RemizovProblem30Generator.integral_heatKernel'
+#print axioms RemizovProblem30Generator.integral_heatKernel_mul_id
+#print axioms RemizovProblem30Generator.integral_heatKernel_mul_sq
+#print axioms RemizovProblem30Generator.modulus_of_uniformContinuous
+#print axioms RemizovProblem30Generator.mul_mem_ucb
+#print axioms RemizovProblem30Generator.tendsto_heatSGUCb_generator_free
+#print axioms RemizovProblem30Generator.tendsto_heatSGUCb_generator_ucb
+#print axioms RemizovProblem30Generator.uniformContinuous_mul_of_bounded
+
 -- RemizovProblem30HeatInputs (63 declarations)
 #print axioms RemizovProblem30HeatInputs.abs_apply_le_norm
 #print axioms RemizovProblem30HeatInputs.add_toReal_le_of_le

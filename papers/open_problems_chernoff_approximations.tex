@@ -127,9 +127,10 @@ invariance of $\UCb$, and extension to a strongly continuous semigroup of bounde
 on $\UCb$ (the smoothing and the semigroup for $\norm c_\infty\le1$) are verified in \lean{RemizovProblem30UCbSemigroup.lipschitzWith_heatSG},
 \lean{RemizovProblem30UCbSemigroup.heatSGBounded_mem_ucb},
 \lean{RemizovProblem30UCbSemigroup.heatSGUCb_add}, and
-\lean{RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero}, while the identification of its
-generator with the closure of $\partial_x^2+c$, the classical Dyson--Phillips theorem, is not
-formalized). Whether allowing $D$ to adapt to $c$ rescues
+\lean{RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero}; its generator acts as $f''+cf$ on
+$C^2$ functions with $f,f''\in\UCb$ (\lean{RemizovProblem30Generator.tendsto_heatSGUCb_generator_ucb},
+for $c\in\UCb$), while the description of the full generator domain as a closure, the classical
+Dyson--Phillips theorem, is not formalized). Whether allowing $D$ to adapt to $c$ rescues
 finite-reading schemes is the subject of the following conjecture.
 
 \begin{conjecture}[Impossibility even on coefficient-dependent subspaces]\label{conj:6a}

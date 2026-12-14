@@ -56,14 +56,14 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 2345 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 2365 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 ## Contents
 
 | Path | Description |
 |---|---|
-| `ChernoffProductNotes/` | Lean 4 library, 49 modules (namespace `ChernoffProductNotes`) |
+| `ChernoffProductNotes/` | Lean 4 library, 50 modules (namespace `ChernoffProductNotes`) |
 | `ChernoffProductNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `scripts/` | Python scripts reproducing the numerical experiments of the papers (see `scripts/README.md`) |
