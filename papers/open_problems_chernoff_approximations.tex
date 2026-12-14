@@ -1,0 +1,212 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tagLean}{\textup{\textsf{[Lean]}}}
+\newcommand{\tagPaper}{\textup{\textsf{[paper]}}}
+\newcommand{\tagPaperU}{\textup{\textsf{[paper, independent check pending]}}}
+\newcommand{\tagNum}{\textup{\textsf{[NUMERICAL]}}}
+\newcommand{\tagOpen}{\textup{\textsf{[OPEN]}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\UCb}{\mathrm{UC}_b(\R)}
+\newcommand{\BF}{\mathcal{BF}}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+
+
+\title{Two open problems in Chernoff approximation theory}
+\date{December 2026}
+
+\begin{document}
+\emergencystretch=3em
+
+\begin{abstract}
+We formulate two open problems, with sub-questions, on direct and inverse Chernoff
+approximation: coefficient-dependent dense subspaces and explicit Chernoff functions for large
+analytic coefficients in Remizov's Problem~30, and one-step tangency from rates and jet frames on
+tori in the identification of generators from Chernoff approximations. Each problem is
+accompanied by the partial results that motivate it; some of these are machine-checked in Lean~4
+with Mathlib. Every statement carries a tag indicating whether it is formalized, proved on paper,
+numerical, or open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Status tags}
+Each statement is tagged \tagLean{} (machine-checked in Lean~4/Mathlib with no \texttt{sorry}
+and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; the
+main Lean declarations are named), \tagPaper{} (proof given or sketched here or in the cited source,
+not formalized), \tagPaperU{} (a proof exists on paper but has not yet been independently
+checked), \tagNum{} (floating-point or computer-algebra evidence, not a proof) or \tagOpen.
+A \tagLean{} tag refers to the formal statement, whose hypotheses are quoted where they matter.
+The formal proofs belong to the Lean library \textsf{ChernoffProductNotes}; the declarations quoted below are listed by their full names.
+The Lean sources are available at \url{https://github.com/dimaq12/chernoff-approximations-lean}.
+
+\subsection*{Overview}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Problem & Main motivating result\\
+\midrule
+1 & coefficient-dependent subspaces in Remizov's Problem~30 & finite-reading obstruction \tagLean\\
+2 & one-step tangency from rates; jet frames on tori & diagonal counterexample \tagPaper\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Chernoff approximations: Remizov's Problem 30}
+
+Problem~30 of \cite{Madou2024open} asks for an explicit Chernoff function $S$ for
+$L=a\partial^2+b\partial+c$ on $\UCb$ with arbitrary coefficients, $\inf a>0$, such that
+$S(t/n)^n f\to e^{tL}f$ at least geometrically in $n$ on a dense subspace $D$; in the formal
+statement $D$ may be chosen after the coefficients. If the approximation reads the potential $c$
+at finitely many (possibly adaptively chosen) points, then for every dense $D$ fixed
+\emph{before} $c$ and every rate $\psi(n)\to0$ some $c$, $\norm c_\infty\le\frac12$, and $f\in D$ defeat
+the rate \tagLean{} (\lean{RemizovProblem30HeatInputs.exists_ucb_coeff_not_rate_dense}, for the
+semigroup constructed by the Dyson series; its identification with the generated $C_0$-semigroup
+is on paper). The semigroup law of this Dyson semigroup is also formalized \tagLean{}
+(\lean{RemizovProblem30SemigroupLaw.heatSG_add}).
+
+\begin{conjecture}[coefficient-dependent dense subspaces]\label{conj:6a}
+Let $S$ be a finite-reading Chernoff function for $L_c=\partial^2+c$ on $\UCb$, i.e.\ for each
+$n$, $f$ and $x$ the value $(S_c(t/n)^nf)(x)$ depends on $c$ only through finitely many adaptively
+chosen point values. Put $E_c(S)=\{f:\exists q>1,\ \norm{S_c(t/n)^nf-e^{tL_c}f}=O(q^{-n})\}$. Then
+there is $c\in\UCb$, $\norm c_\infty\le\frac12$, such that $E_c(S)$ is not dense; conjecturally
+$E_c(S)=\{0\}$ for a dense $G_\delta$ set of $c$.
+\end{conjecture}
+\noindent The problem is not vacuous: $D(L_c^\infty)$ and the analytic vectors $e^{\eps L_c}g$ are
+dense for every $c\in\UCb$. On the other hand, if $c$ is nowhere $C^1$, then
+$D(L_c^2)\cap C_b^\infty(\R)=\{0\}$ \tagPaper: for $g$ in the intersection, $cg=L_cg-g''\in C^2$, so
+$c\in C^2$ on $\{g\ne0\}$. Any dense set of fast vectors must therefore be adapted to $c$.
+
+\begin{problem}[large analytic coefficients]\label{prob:6b}
+Construct an explicit Chernoff function $S$ (no use of $e^{tL}$ or of resolvents of $L$) with
+$\norm{S(t/n)^n-e^{tL}}_{\UCb\to\UCb}\le Cq^{-n}$, $q>1$, for all real-analytic $a,b,c$ that are
+bounded and holomorphic in a strip $\{\abs{\Imag z}<\delta\}$, with $\inf a>0$, without periodicity
+or finiteness of the Fourier measures (for example $c=\tanh x$).
+\end{problem}
+\noindent For $a=a_0+\eps\cos x$ with small $\eps$ and $b=c=0$, one explicit Chernoff function
+converges at a geometric rate in the operator norm of $\UCb$ \tagPaper{} (independently reviewed).
+The abstract exponential-depth assembly layer of this argument is formalized \tagLean{}
+(\lean{RemizovProblem30ExpLayer.one_step_assembly_exp},
+\lean{RemizovProblem30ExpLayer.exp_rate_geometric_q}), while the Fourier/Hermite--Genocchi
+estimates of the Dyson branches are on paper. For $2\pi$-periodic analytic coefficients of arbitrary size an $L^2$ argument has
+been checked by a reviewer with minor corrections; the $\UCb$ version is being corrected
+\tagPaperU. For Richardson multiproducts with analytic coefficients, without smallness and in
+$L^2$ and analytic spaces, see C.~E.~Koudjinan, arXiv:2610.16094.
+
+\section{Inverse Chernoff theory}
+
+\subsection{Problem 2a: one-step tangency from rates}
+Let $L$ generate a contraction semigroup on $X$ and let $F(s)$, $s\ge0$, be contractions with
+$F(0)=I$. Consider the hypothesis
+\begin{equation}\label{eq:H}
+\sup_{0\le t\le T}\norm{F(t/n)^nf-e^{tL}f}\le\frac Cn\norm f_{D(L^2)}\qquad(f\in D(L^2),\ n\ge1),
+\end{equation}
+with $\norm f_{D(L^2)}=\norm{(I+\abs L^2)f}$ when $L$ is normal. For bounded generators, a
+uniform operator-norm rate $O(1/n)$ on $[0,T]$ is equivalent to $F(s)=e^{sL}+O(s^2)$, with no a
+priori power bound \tagLean{}
+(\lean{ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_forces_quadratic_tangency},
+\lean{ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_of_quadratic_tangency_bounded}). For
+unbounded generators, \eqref{eq:H} does not imply one-step tangency of order $s^2$, nor of any
+order $s^\beta$ with $\beta>1$:
+
+\begin{proposition}[\tagPaper]\label{prop:7a}
+Let $X=\ell^2(\N)$, $(Lf)_k=i\omega_kf_k$ with real $\omega_k\to\infty$, $W_k=1+\omega_k^2$, $T,C>0$,
+$s_k=2T/(CW_k)$, and $F(s)f=(e^{is\omega_k}m(s/s_k)f_k)_k$, where $m:[0,\infty)\to[-1,1]$ is continuous,
+$m=1$ on $[0,1]$ and $m=-1$ on $[2,\infty)$. Then $F$ is a strongly continuous family of
+contractions with $F(0)=I$ satisfying \eqref{eq:H}, but
+$\sup_{f\ne0}\norm{(F(s)-e^{sL})f}/(s^\beta\norm f_{D(L^2)})$ is unbounded as $s\to0$ for every
+$\beta>1$.
+\end{proposition}
+
+\begin{proof}
+All operators are diagonal, so it suffices to bound the $k$-th coordinate by $CW_k/n$. Let
+$t\le T$ and $s=t/n$. If $s\le s_k$, then $F_k(s)^n=e^{it\omega_k}$ and the error vanishes. If
+$s>s_k$, then $n<t/s_k\le CW_k/2$, so the error, at most $2$, is smaller than $CW_k/n$. At
+$s=2s_k$ we have $\abs{F_k(s)-e^{is\omega_k}}=2$ while $\norm{e_k}_{D(L^2)}=W_k$, so the ratio
+equals $2(C/4T)^\beta W_k^{\beta-1}\to\infty$ as $k\to\infty$, while $2s_k\to0$. Strong continuity
+follows from dominated convergence.
+\end{proof}
+
+\begin{proposition}[\tagPaper]\label{prop:7anormal}
+In the setting of Proposition~\ref{prop:7a}, let $F(s)$ be any diagonal contractions satisfying
+\eqref{eq:H}. Then $\norm{(F(s)-e^{sL})f}\le(8C/T)\,s\norm f_{D(L^2)}$ for $0<s\le T/4$, and the
+exponent $1$ cannot be improved.
+\end{proposition}
+
+\begin{proof}
+Fix $k$, write $W=W_k$, $a=F_k(s)e^{-is\omega_k}$ and $N=\lfloor T/s\rfloor\ge4$. Applying
+\eqref{eq:H} at $t=Ns$ with $n=N$ and at $t=(N-1)s$ with $n=N-1$ gives $\abs{a^N-1}\le CW/N$ and
+$\abs{a^{N-1}-1}\le CW/(N-1)$. If $CW/(N-1)\le1/2$, then $\abs a^{N-1}\ge1/2$ and
+$\abs{a-1}=\abs{a^N-a^{N-1}}/\abs a^{N-1}\le4CW/(N-1)$; otherwise $\abs{a-1}\le2<4CW/(N-1)$. Since
+$N-1\ge T/(2s)$, $\abs{a-1}\le8CWs/T$. Summing over coordinates gives the claim. Sharpness is
+Proposition~\ref{prop:7a} with $\beta>1$.
+\end{proof}
+
+\noindent The same argument applies, with a different absolute constant, to normal $L$ and $F(s)$
+commuting with its spectral measure (decompose dyadically in $W$).
+
+\begin{problem}\label{prob:7a}
+Does \eqref{eq:H} imply $\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ for arbitrary contraction-valued
+$F$, not commuting with $L$, on a Banach space?
+\end{problem}
+
+\subsection{Problem 2b: jet frames on tori}
+Let $X$ be a closed $d$-manifold, $N_d=(d+1)(d+2)/2$, and let $P_r(X)$ be the least $K$ such that
+some $f_1,\dots,f_K\in C^\infty(X)$ have $r$-jets spanning $J^r_xX$ at every $x\in X$. Then every
+second-order operator with continuous coefficients is determined, stably, by the values
+$Lf_m(x)$, $m\le P_2(X)$. Known: $P_2(\T^d)=N_d$ for $d=1,2$ \tagLean, for $d=3$ (an explicit
+frame with a computer-algebra certificate \tagNum), and for $d\le5$ by the free maps of
+G.~De~Leo (arXiv:2605.24610; we have not checked the cases $d\ge3$). In contrast,
+$P_1(\T^d)=d+2>d+1$ for $d\ge2$ \tagPaper.
+
+\begin{problem}[stable Chernoff tomography on tori]\label{prob:7b}
+Is $P_2(\T^d)=N_d$ for all $d\ge6$ (the alternative being $N_d+1$)? Determine $P_r(\T^d)$ for
+$r\ge3$, and the best uniform lower bound for the smallest singular value of the jet matrix as a
+function of $d$.
+\end{problem}
+\noindent If only uniqueness of continuous coefficients is required, $K=N_d$ probes suffice
+trivially for every $d$, since a generic analytic choice has a jet determinant that does not vanish
+identically.
+
+\begin{thebibliography}{99}
+
+\bibitem{Madou2024open} K.~R.~Madou, I.~D.~Remizov and R.~Vafadar, \emph{Open problems in
+one-parameter operator semigroups theory}, arXiv:2410.00416, 2024.
+
+\end{thebibliography}
+
+\end{document}
