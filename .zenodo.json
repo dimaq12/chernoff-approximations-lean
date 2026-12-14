@@ -17,10 +17,12 @@
     "inverse problems",
     "Duhamel expansion",
     "Richardson extrapolation",
+    "splitting methods",
+    "Lindblad generators",
     "Lean 4",
     "Mathlib"
   ],
-  "description": "The Lean 4 library ChernoffProductNotes (50 modules) with two papers and a note on two open problems: Chernoff approximations on UC_b(R) for Problem 30 of the Madou-Remizov-Vafadar list (an impossibility theorem for finite-reading schemes, the Dyson semigroup as a strongly continuous semigroup on UC_b, and an exponential rate for a model class of coefficients), and the identification of generators and differential operators from Chernoff approximations. Each paper states which results are formalised in Lean and which are proved on paper. The Lean 4 sources build with Mathlib v4.36.0; an axiom audit (AxiomAudit.lean) checks that every audited declaration depends at most on the standard axioms propext, Classical.choice and Quot.sound, with no sorry and no native_decide.",
+  "description": "The Lean 4 library ChernoffProductNotes (51 modules) with three papers and a note on three open problems: Chernoff approximations on UC_b(R) for Problem 30 of the Madou-Remizov-Vafadar list (an impossibility theorem for finite-reading schemes, the Dyson semigroup as a strongly continuous semigroup on UC_b, and an exponential rate for a model class of coefficients); the identification of generators and differential operators from Chernoff approximations; and a sharp order barrier 1/(12k^2) for convex mixtures of splittings with nonnegative coefficients, with a qubit Lindblad example. Each paper states which results are formalised in Lean and which are proved on paper. The Lean 4 sources build with Mathlib v4.36.0; an axiom audit (AxiomAudit.lean) checks that every audited declaration depends at most on the standard axioms propext, Classical.choice and Quot.sound, with no sorry and no native_decide.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/dimaq12/chernoff-approximations-lean",

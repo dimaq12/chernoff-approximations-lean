@@ -33,31 +33,33 @@
 \newcommand{\UCb}{\mathrm{UC}_b(\R)}
 \newcommand{\BF}{\mathcal{BF}}
 \DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\meas}{meas}
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\Real}{Re}
 \DeclareMathOperator{\Imag}{Im}
 
 \author{Dmitry Serikov}
 \email{dmitry.serikoff@gmail.com}
-\subjclass[2020]{Primary 47D06; Secondary 35K15, 35R30, 65J08, 68V20}
-\keywords{open problems, Chernoff product formula, $C_0$-semigroups, Remizov's Problem 30, inverse problems, jet frames, Lean 4}
+\subjclass[2020]{Primary 47D06; Secondary 35K15, 35R30, 65J08, 65L05, 81S22, 68V20}
+\keywords{open problems, Chernoff product formula, $C_0$-semigroups, Remizov's Problem 30, inverse problems, jet frames, splitting methods, Lindblad generators, Lean 4}
 
-\title{Two open problems in Chernoff approximation theory}
+\title{Three open problems in Chernoff approximation theory}
 \date{December 2026}
 
 \begin{document}
 \emergencystretch=3em
 
 \begin{abstract}
-We formulate two open problems, with sub-questions, on direct and inverse Chernoff
+We formulate three open problems, with sub-questions, on direct and inverse Chernoff
 approximation: coefficient-dependent dense subspaces and explicit Chernoff functions for large
-analytic coefficients in Remizov's Problem~30, and one-step consistency from convergence rates,
+analytic coefficients in Remizov's Problem~30; one-step consistency from convergence rates,
 beyond the sharp $s^{2/3}$ threshold of the commuting dissipative case, together with
 higher-order jet frames on tori, in the identification of generators from Chernoff
-approximations. Each problem is
-accompanied by the partial results that motivate it; some of these are machine-checked in Lean~4
-with Mathlib. For every statement we say whether it is formalized in Lean, proved on paper, or
-supported only by numerical evidence.
+approximations; and convex mixtures of splittings with nonnegative coefficients, for which the
+averaged third-order defect is at least $1/(12k^2)$, with equality only for the $k$-fold Strang
+composition. Each problem is accompanied by the partial results that motivate it; some of these
+are machine-checked in Lean~4 with Mathlib. For every statement we say whether it is formalized in
+Lean, proved on paper, or supported only by numerical evidence.
 \end{abstract}
 
 \maketitle
@@ -67,12 +69,13 @@ supported only by numerical evidence.
 Collections of open problems have long played a unifying role in operator and semigroup theory,
 clarifying where existing product-formula estimates
 reach a genuine methodological boundary (see, for instance, the recent OPSO problem list edited by
-Madou, Remizov, and Vafadar \cite{Madou2024open}). The two problems gathered in this note grew out
+Madou, Remizov, and Vafadar \cite{Madou2024open}). The three problems gathered in this note grew out
 of a series of studies combining the analysis of Chernoff product formulas with machine-checked
 proof engineering in Lean~4. In the construction of explicit Chernoff functions for
-variable-coefficient differential operators on $\mathrm{UC}_b(\R)$ and in the identification of
-generators and coefficients from Chernoff approximations, formalization sharpened the boundary
-between what current methods prove and the precise analytical step that remains open.
+variable-coefficient differential operators on $\mathrm{UC}_b(\R)$, in the identification of
+generators and coefficients from Chernoff approximations, and in the analysis of splitting schemes
+with positive coefficients, formalization sharpened the boundary between what current methods prove
+and the precise analytical step that remains open.
 
 \subsection*{Verification and status conventions}
 To keep the evidentiary status of every supporting statement transparent, we state it explicitly
@@ -82,8 +85,9 @@ the Lean~4 kernel on top of Mathlib without \texttt{sorry} and using at most the
 refers to the exact formal theorem whose hypotheses are stated in the text. A statement described
 as \emph{proved on paper} has an analytical proof, given here or in the cited work, without Lean
 formalization; where a written argument of ours still awaits independent verification, we say so.
-Results of floating-point or computer-algebra computations are called \emph{numerical}; they are
-not certified and are offered strictly as heuristic evidence. Open questions are stated as problems
+A statement described as \emph{computer-assisted} rests on a rigorous interval-arithmetic
+computation that is not checked in Lean. Results of floating-point or computer-algebra computations
+are called \emph{numerical}; they are not certified and are offered strictly as heuristic evidence. Open questions are stated as problems
 or conjectures.
 The formal proofs belong to the Lean library \textsf{ChernoffProductNotes};
 the declarations quoted below are listed by their full names.
@@ -92,12 +96,14 @@ The Lean sources are available at \url{https://github.com/dimaq12/chernoff-appro
 \subsection*{Overview}
 \begin{center}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-& Problem & Main motivating result & Status of that result\\
+\# & Problem & Partial result & Status\\
 \midrule
 1 & dependent subspaces in Remizov's Problem~30 & finite-reading obstruction & formalized in Lean\\
-2 & tangency from rates; jet frames on tori & the $s^{2/3}$ threshold & partly formalized in Lean\\
+2 & tangency from rates; jet frames on tori & the $s^{2/3}$ threshold & partly formalized\\
+3 & mixtures of positive splittings & sharp barrier $1/(12k^2)$ & formalized in Lean\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -346,19 +352,107 @@ continuous coefficients from exact noiseless actions $Lf_m$, then $K=N_d$ generi
 functions always suffice in every dimension $d$, because their $2$-jet determinant does not vanish identically and is
 therefore nonzero on a dense open subset of $\T^d$.
 
+\section{Convex mixtures of positive splittings}
+
+Let $A$ and $B$ generate semigroups and consider compositions
+\[
+S(\tau)=e^{a_0\tau A}e^{b_0\tau B}\cdots e^{a_{m-1}\tau A}e^{b_{m-1}\tau B},\qquad
+\sum_{i<m}a_i=\sum_{i<m}b_i=1,
+\]
+as approximations of $e^{\tau(A+B)}$. When $B$ generates only a semigroup, for instance a diffusion
+or a Lindblad dissipator, the factors $e^{b_i\tau B}$ are available, or preserve positivity, only
+for $b_i\ge0$. By the classical order barrier of Sheng \cite{Sheng1989}, Suzuki \cite{Suzuki1991},
+Goldman and Kaper \cite{GoldmanKaper1996} and Blanes and Casas \cite{BlanesCasas2005} (see
+\cite[\S2.6]{BlanesCasasMurua2024}), such a composition with all $b_i\ge0$ is not of order three. The
+same is often asserted for convex mixtures $\Phi(\tau)=\sum_rw_rS_r(\tau)$, $w_r\ge0$,
+$\sum_rw_r=1$, with a reference to the single-composition theorem \cite{Chin2010MPS,ChildsLi2016};
+but averaging can raise the order, since $\frac12(e^{\tau A}e^{\tau B}+e^{\tau B}e^{\tau A})$ is of
+order two. Let $\Delta(a,b)$ be one third of the cubic functional of Blanes and Casas, a fixed linear
+combination of the residuals of the word coefficients of $AB$, $AAB$ and $ABB$, which vanishes for
+every scheme of order three, and call a slot $i$ \emph{active} if $b_i>0$.
+
+\begin{theorem}\label{thm:mixture}
+Let every composition $S_r$ in the mixture be normalized, with $b_{r,i}\ge0$, arbitrary real
+$a_{r,i}$ and at most $k$ active slots. Then $\sum_rw_r\Delta(a_r,b_r)\ge1/(12k^2)$, with equality if
+and only if every component with $w_r>0$ is, after merging consecutive $A$-factors, the $k$-fold
+Strang composition $e^{\frac{\tau}{2k}A}e^{\frac{\tau}{k}B}e^{\frac{\tau}{k}A}\cdots
+e^{\frac{\tau}{k}B}e^{\frac{\tau}{2k}A}$ \cite{Strang1968}. In particular the averaged residuals of
+the three word coefficients have total absolute value at least $1/(24k^2)$, and no such mixture is
+of order three.
+\end{theorem}
+
+\noindent The bound for a single composition, its equality case and the mixture statement are
+formalized in Lean
+(\lean{ChernoffProductNotes.PositivityMixtureSharp.thirdDefect_ge_inv_activeCount},
+\lean{ChernoffProductNotes.PositivityMixtureSharp.thirdDefect_eq_iff_kFoldStrang},
+\lean{ChernoffProductNotes.PositivityMixtureSharp.convex_mixture_sharp_k_step_barrier} and
+\lean{ChernoffProductNotes.PositivityMixtureSharp.convex_mixture_eq_iff}); the identification of the
+word sums with the Taylor coefficients of products of exponentials is proved on paper. For completely
+positive product formulas for a Lindblad generator $\mathcal L=\mathcal H+\mathcal D$
+\cite{Lindblad1976,GKS1976}, with unitary steps $e^{a\tau\mathcal H}$, $a\in\R$, and dissipative steps
+$e^{b\tau\mathcal D}$, $b\ge0$, and for a driven, damped qubit, the averaged residuals are detected
+by an explicit state and functional; the resulting coefficient inequality is formalized
+(\lean{ChernoffProductNotes.PositivityMixtureSharp.qubit_gksl_mixture_word_residual_lower_bound}).
+On paper it gives the local error bound
+$\norm{\Phi_\tau(\rho_0)-e^{\tau\mathcal L}\rho_0}_1\ge\sqrt2\,\tau^3/(108k^2)$ for
+$0<\tau\le1/(20k^2\Lambda^4)$, where $\Lambda=\frac12\max_r\sum_i\abs{a_{r,i}}+4\sqrt2$ depends on
+the total Hamiltonian time.
+
+\begin{problem}[Mixtures of positive splittings]\label{prob:9}
+\begin{enumerate}[label=(\alph*)]
+\item For compositions of $p\ge3$ flows $e^{b^{(1)}\tau B_1}\cdots e^{b^{(p)}\tau B_p}$ with all
+coefficients nonnegative, and convex mixtures of them, find a third-order functional that is affine
+in the word coefficients, determine its sharp lower bound in terms of the number of active slots, and
+identify the extremal compositions.
+\item In the Lindblad setting, can the lower bound for the local error of completely positive
+mixtures be made independent of the total Hamiltonian time $\max_r\sum_i\abs{a_{r,i}}$, for
+instance by controlling the remainder in the diamond norm through contractivity?
+\end{enumerate}
+\end{problem}
+
 \begin{thebibliography}{99}
+
+\bibitem{BlanesCasas2005} S.~Blanes and F.~Casas, \emph{On the necessity of negative coefficients for operator splitting
+schemes of order higher than two}, Appl.\ Numer.\ Math.\ \textbf{54} (2005), 23--37.
+
+\bibitem{BlanesCasasMurua2024} S.~Blanes, F.~Casas and A.~Murua, \emph{Splitting methods for differential equations}, Acta
+Numer.\ \textbf{33} (2024), 1--161; arXiv:2401.01722.
+
+\bibitem{ChildsLi2016} A.~M.~Childs and T.~Li, \emph{Efficient simulation of sparse Markovian quantum dynamics},
+arXiv:1611.05543, 2016.
+
+\bibitem{Chin2010MPS} S.~A.~Chin, \emph{Multi-product splitting and Runge--Kutta--Nystr\"om integrators}, Celest.\
+Mech.\ Dyn.\ Astron.\ \textbf{106} (2010), 391--406; arXiv:0809.0914.
+
+\bibitem{DeLeo2026all} R.~De~Leo, \emph{Free maps in critical dimension on $\mathbb{T}^m$},
+arXiv:2609.23172, 2026.
 
 \bibitem{DeLeo2026low} R.~De~Leo, \emph{Free maps in critical dimension on low-dimensional tori and
 closed surfaces}, arXiv:2605.24610, 2026.
 
-\bibitem{DeLeo2026all} R.~De~Leo, \emph{Free maps in critical dimension on $\mathbb{T}^m$},
-arXiv:2609.23172, 2026.
+\bibitem{GKS1976} V.~Gorini, A.~Kossakowski and E.~C.~G.~Sudarshan, \emph{Completely positive dynamical
+semigroups of $N$-level systems}, J.\ Math.\ Phys.\ \textbf{17} (1976), 821--825.
+
+\bibitem{GoldmanKaper1996} D.~Goldman and T.~J.~Kaper, \emph{$N$th-order operator splitting schemes and nonreversible
+systems}, SIAM J.\ Numer.\ Anal.\ \textbf{33} (1996), 349--367.
+
+\bibitem{Lindblad1976} G.~Lindblad, \emph{On the generators of quantum dynamical semigroups}, Comm.\ Math.\ Phys.\
+\textbf{48} (1976), 119--130.
 
 \bibitem{Madou2024open} K.~R.~Madou, I.~D.~Remizov and R.~Vafadar, \emph{Open problems in
 one-parameter operator semigroups theory}, arXiv:2410.00416, 2024.
 
 \bibitem{Neklyudov2008} A.~Yu.~Neklyudov, \emph{Inversion of Chernoff's theorem}, Mat.\ Zametki
 \textbf{83} (2008), 581--589; English transl.\ Math.\ Notes \textbf{83} (2008), 530--538.
+
+\bibitem{Sheng1989} Q.~Sheng, \emph{Solving linear partial differential equations by exponential splitting}, IMA
+J.\ Numer.\ Anal.\ \textbf{9} (1989), 199--212.
+
+\bibitem{Strang1968} G.~Strang, \emph{On the construction and comparison of difference schemes}, SIAM J.\ Numer.\
+Anal.\ \textbf{5} (1968), 506--517.
+
+\bibitem{Suzuki1991} M.~Suzuki, \emph{General theory of fractal path integrals with applications to many-body
+theories and statistical physics}, J.\ Math.\ Phys.\ \textbf{32} (1991), 400--407.
 
 \end{thebibliography}
 
