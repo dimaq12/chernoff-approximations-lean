@@ -710,6 +710,25 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms ChernoffProductNotes.InverseChernoffConditioning.traj_smul
 #print axioms ChernoffProductNotes.InverseChernoffConditioning.two_point_lower_bound
 
+-- InverseChernoffDissipativeOneStep (17 declarations)
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.commuting_dissipative_oneStep_twoThirds
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.commuting_skewAdjoint_oneStep_linear
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.cutoff
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.cutoff.eq_1
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.cutoff_le_one
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.cutoff_nonneg
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.cutoff_of_le_half
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.cutoff_one
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.dissipative_twoThirds_sharp_counterexample
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.floor_sub_one_ge_half
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.mul_exp_neg_le
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.norm_sub_le_of_pow_sub_pow_le
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.sharpMode
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.sharpMode.eq_1
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.sharpStep
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.sharpStep.eq_1
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.sharpStep_pos
+
 -- InverseChernoffDuhamelBias (38 declarations)
 #print axioms ChernoffProductNotes.InverseChernoffDuhamel.alpha_collapse_of_duhamelBias_ne_zero
 #print axioms ChernoffProductNotes.InverseChernoffDuhamel.chernoffPower
@@ -917,12 +936,14 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms ChernoffProductNotes.InverseChernoffMaster.rateTangencyEquivalence
 #print axioms ChernoffProductNotes.InverseChernoffMaster.unboundedChernoffRate
 
--- InverseChernoffMultiDim (76 declarations)
+-- InverseChernoffMultiDim (79 declarations)
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.CoeffIdx
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.aC
+#print axioms ChernoffProductNotes.InverseChernoffMultiDim.abs_kk_le_sum_sq
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.bC
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.cC
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.card_coeffIdx
+#print axioms ChernoffProductNotes.InverseChernoffMultiDim.card_sym2_fin_le
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.circle_gauge_pair_second_order
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.coeff_eq_of_polyProbe
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.coeff_eq_of_torus_probes
@@ -940,6 +961,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.diffOp_quad
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.diffOp_sin_mode
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.ev
+#print axioms ChernoffProductNotes.InverseChernoffMultiDim.exists_bounded_elliptic_coeff_gauge
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.exists_continuous_coeff_gauge
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.exists_continuous_orthogonal_field
 #print axioms ChernoffProductNotes.InverseChernoffMultiDim.exists_gauge_in_open
@@ -1644,10 +1666,13 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms ChernoffProductNotes.LindbladCayley.weyl_potential_ne_zero
 #print axioms ChernoffProductNotes.LindbladCayley.weyl_quantization_potential
 
--- LiteralStatementBridges (4 declarations)
+-- LiteralStatementBridges (7 declarations)
 #print axioms ChernoffProductNotes.InverseChernoffOrbitBound.power_bound_necessary_strong
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_iff_quadratic_tangency_closed
 #print axioms ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_of_quadratic_tangency_bounded
 #print axioms ChernoffProductNotes.QuantitativeNeklyudov.chernoff_uniform_rate_of_quadratic_tangency_bounded
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.exp_smul_pow_natMul
+#print axioms ChernoffProductNotes.QuantitativeNeklyudov.norm_exp_sub_one_le_mul_exp
 #print axioms ChernoffProductNotes.QuantitativeNeklyudov.norm_pow_le_exp_of_lip
 
 -- PorousMediumGaussianHermiteAndSectorialStahl (114 declarations)
@@ -1888,7 +1913,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Core.sum_rich1Weight_mul_inv_pow
 #print axioms RemizovProblem30Core.sum_rich1Weight_mul_inv_pow_eq
 
--- RemizovProblem30ExpLayer (18 declarations)
+-- RemizovProblem30ExpLayer (20 declarations)
 #print axioms RemizovProblem30ExpLayer.defect_le_linear
 #print axioms RemizovProblem30ExpLayer.depthLin
 #print axioms RemizovProblem30ExpLayer.depthLin.eq_1
@@ -1899,6 +1924,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30ExpLayer.exp_rate_of_branch_bounds
 #print axioms RemizovProblem30ExpLayer.exp_rate_of_defect
 #print axioms RemizovProblem30ExpLayer.exp_rate_of_defect_bdd
+#print axioms RemizovProblem30ExpLayer.exp_rate_of_defect_full_interval
 #print axioms RemizovProblem30ExpLayer.gaussian_monomial_sup_bound
 #print axioms RemizovProblem30ExpLayer.gaussian_monomial_sup_bound_sharp
 #print axioms RemizovProblem30ExpLayer.kernel_norm_ge_sector
@@ -1906,6 +1932,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30ExpLayer.norm_pow_le_of_sub
 #print axioms RemizovProblem30ExpLayer.one_le_depthLin
 #print axioms RemizovProblem30ExpLayer.one_step_assembly_exp
+#print axioms RemizovProblem30ExpLayer.one_step_assembly_exp_offset
 #print axioms RemizovProblem30ExpLayer.pow_sub_mul_pow_div_factorial_le_exp
 
 -- RemizovProblem30HeatInputs (63 declarations)
@@ -1990,7 +2017,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Partial.rateSet_eventually_iff
 #print axioms RemizovProblem30Partial.superGeometric_rate
 
--- RemizovProblem30Positive (31 declarations)
+-- RemizovProblem30Positive (35 declarations)
 #print axioms RemizovProblem30Positive.abs_le_weighted
 #print axioms RemizovProblem30Positive.carlson_L1_sq
 #print axioms RemizovProblem30Positive.carlson_of_plancherel
@@ -2000,6 +2027,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Positive.exists_rpow_le_two_pow
 #print axioms RemizovProblem30Positive.factorial_mul_pow_div_le_prod
 #print axioms RemizovProblem30Positive.hermite_richardson_bound
+#print axioms RemizovProblem30Positive.hermite_richardson_bound_circle_two
 #print axioms RemizovProblem30Positive.hermite_richardson_bound_prod
 #print axioms RemizovProblem30Positive.hermite_richardson_identity
 #print axioms RemizovProblem30Positive.integrable_inv_one_add_div_sq
@@ -2016,6 +2044,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Positive.one_le_depth
 #print axioms RemizovProblem30Positive.one_step_assembly
 #print axioms RemizovProblem30Positive.prod_Icc_natCast_eq_factorial
+#print axioms RemizovProblem30Positive.prod_two_mul_sub_one_eq
+#print axioms RemizovProblem30Positive.prod_two_sub_inv_ge
+#print axioms RemizovProblem30Positive.prod_two_sub_inv_sq_mul_ge
 #print axioms RemizovProblem30Positive.rate_of_branch_bounds
 #print axioms RemizovProblem30Positive.rate_of_defect
 #print axioms RemizovProblem30Positive.rich1Weight_eq_prod
@@ -2215,7 +2246,6 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.Rquad_gcos
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.Rquad_pow_gcos
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.Rquad_pow_norm_tendsto
-#print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.article31_pade_contraction
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.gcos
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.gcos_apply
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.geoResolvent
@@ -2238,6 +2268,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.norm_pow_sub_one_sub_smul_le
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.norm_shiftOp_le
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.norm_t_lt_one
+#print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.pade_resolvent_strict_contraction
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.pgf_norm_le_one
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.pgf_pow_norm_le_one
 #print axioms ChernoffProductNotes.SmolyanovHowland.Smolyanov.pgf_second_moment_tangency

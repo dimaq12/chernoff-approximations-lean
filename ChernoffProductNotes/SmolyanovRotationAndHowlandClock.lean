@@ -17,7 +17,7 @@ set_option maxHeartbeats 3000000
   `∑ p_k Bᵏ` is a contraction, and for every `α > 0` the geometric resolvent
   `R_α(B) = ((1+α) − αB)⁻¹` exists, is a contraction and satisfies `R_α(B) − 1 = αR_α(B)(B − 1)`.
   The rational operator `(1 − τc)⁻¹ F(τ)` with `sup c ≤ −γ < 0` is a strict contraction
-  (`article31_pade_contraction`).
+  (`pade_resolvent_strict_contraction`).
 * **Part II (Howland's clock).** A contractive evolution family `U(r, s)` defines the autonomous
   clock semigroup `(W_t f)(r) = U(r, r − t) f(r − t)` on `ℝ →ᵇ E`; time-ordered Chernoff products
   are powers of the clock step, with explicit defect bounds.
@@ -394,7 +394,7 @@ theorem pgf_second_moment_tangency (p : ℕ → ℝ) (B : E →L[ℝ] E) (α : �
 
 end PGF
 
-/-! ### article31 (2024): strict rational Padé contraction at `λ = 0` -/
+/-! ### Strict rational Padé contraction at `λ = 0` -/
 
 /-- Multiplication operator `mulOp w : f ↦ w * f` on `ℝ →ᵇ ℝ`, with `‖mulOp w‖ ≤ ‖w‖`. -/
 noncomputable def mulOp (w : ℝ →ᵇ ℝ) : (ℝ →ᵇ ℝ) →L[ℝ] (ℝ →ᵇ ℝ) :=
@@ -429,11 +429,11 @@ theorem norm_heatShift_le (a τ : ℝ) : ‖heatShift a τ‖ ≤ 1 := by
   simp only [n12]
   nlinarith [hb1, hb2, norm_nonneg f]
 
-/-- **article31 strict contraction at `λ = 0`.** For a potential well `sup c ≤ -γ < 0`
+/-- **Strict Padé contraction at `λ = 0`.** For a potential well `sup c ≤ -γ < 0`
     (arbitrarily deep), the rational Padé operator `M_τ f = (1-τc)⁻¹ • (F_rem(τ) f)` is a
     strict contraction with `‖M_τ‖ ≤ 1/(1+τγ) < 1`, so the stationary resolvent Neumann series
     converges directly at `λ = 0` — breaking the `Re λ > ‖c‖_∞` barrier. -/
-theorem article31_pade_contraction (a : ℝ) (c : ℝ →ᵇ ℝ) (γ τ : ℝ)
+theorem pade_resolvent_strict_contraction (a : ℝ) (c : ℝ →ᵇ ℝ) (γ τ : ℝ)
     (hγ : 0 < γ) (hτ : 0 < τ) (hc : ∀ x, c x ≤ -γ) :
     ∃ w : ℝ →ᵇ ℝ, (∀ x, w x = (1 - τ * c x)⁻¹) ∧
       ‖mulOp w ∘L heatShift a τ‖ ≤ (1 + τ * γ)⁻¹ ∧ (1 + τ * γ)⁻¹ < 1 := by

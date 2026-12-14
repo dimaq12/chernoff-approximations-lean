@@ -39,8 +39,8 @@
 
 \author{Dmitry Serikov}
 \email{dmitry.serikoff@gmail.com}
-\subjclass[2020]{Primary 47A30, 47D06; Secondary 47A12, 41A21, 44A15, 68V20}
-\keywords{open problems, von Neumann inequality, spatial numerical range, rational approximation of semigroups, Bernstein functions, Chernoff product formula, Lean 4}
+\subjclass[2020]{Primary 47D06; Secondary 35K15, 35R30, 65J08, 68V20}
+\keywords{open problems, Chernoff product formula, $C_0$-semigroups, Remizov's Problem 30, inverse problems, jet frames, Lean 4}
 
 \title{Two open problems in Chernoff approximation theory}
 \date{December 2026}
@@ -51,8 +51,10 @@
 \begin{abstract}
 We formulate two open problems, with sub-questions, on direct and inverse Chernoff
 approximation: coefficient-dependent dense subspaces and explicit Chernoff functions for large
-analytic coefficients in Remizov's Problem~30, and one-step tangency from rates and jet frames on
-tori in the identification of generators from Chernoff approximations. Each problem is
+analytic coefficients in Remizov's Problem~30, and one-step consistency from convergence rates,
+beyond the sharp $s^{2/3}$ threshold of the commuting dissipative case, together with
+higher-order jet frames on tori, in the identification of generators from Chernoff
+approximations. Each problem is
 accompanied by the partial results that motivate it; some of these are machine-checked in Lean~4
 with Mathlib. For every statement we say whether it is formalized in Lean, proved on paper, or
 supported only by numerical evidence.
@@ -63,15 +65,14 @@ supported only by numerical evidence.
 \section{Introduction}
 
 Collections of open problems have long played a unifying role in operator and semigroup theory,
-clarifying where existing functional calculi, dilation techniques, or product-formula estimates
+clarifying where existing product-formula estimates
 reach a genuine methodological boundary (see, for instance, the recent OPSO problem list edited by
-Madou, Remizov, and Vafadar \cite{Madou2024open}). The seven problems gathered in this note grew out
-of a series of studies combining classical operator-theoretic analysis with machine-checked proof
-engineering in Lean~4. Across topics ranging from Varopoulos' tridisc constant and M\"uller--Tomilov's
-spatial numerical-range constants on $\ell_p^n$ to the Batty--Gomilko--Tomilov $\mathcal B$-calculus
-for subdiagonal Pad\'e approximants, Bernstein subordination transforms, and direct and inverse
-Chernoff approximations of variable-coefficient differential operators, formalization sharpened the
-boundary between what current methods prove and the precise analytical step that remains open.
+Madou, Remizov, and Vafadar \cite{Madou2024open}). The two problems gathered in this note grew out
+of a series of studies combining the analysis of Chernoff product formulas with machine-checked
+proof engineering in Lean~4. In the construction of explicit Chernoff functions for
+variable-coefficient differential operators on $\mathrm{UC}_b(\R)$ and in the identification of
+generators and coefficients from Chernoff approximations, formalization sharpened the boundary
+between what current methods prove and the precise analytical step that remains open.
 
 \subsection*{Verification and status conventions}
 To keep the evidentiary status of every supporting statement transparent, we state it explicitly
@@ -96,7 +97,7 @@ The Lean sources are available at \url{https://github.com/dimaq12/chernoff-appro
 & Problem & Main motivating result & Status of that result\\
 \midrule
 1 & dependent subspaces in Remizov's Problem~30 & finite-reading obstruction & formalized in Lean\\
-2 & tangency from rates; jet frames on tori & diagonal counterexample & proved on paper\\
+2 & tangency from rates; jet frames on tori & the $s^{2/3}$ threshold & partly formalized in Lean\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -129,7 +130,7 @@ on $\UCb$ (the smoothing and the semigroup for $\norm c_\infty\le1$) are verifie
 \lean{RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero}, while the identification of its
 generator with the closure of $\partial_x^2+c$, the classical Dyson--Phillips theorem, is not
 formalized). Whether allowing $D$ to adapt to $c$ rescues
-finite-reading schemes is our sixth open problem.
+finite-reading schemes is the subject of the following conjecture.
 
 \begin{conjecture}[Impossibility even on coefficient-dependent subspaces]\label{conj:6a}
 Let $S$ be a finite-reading Chernoff family for $L_c=\partial_x^2+c$ on $\UCb$, meaning that for each
@@ -156,8 +157,13 @@ remove them.
 
 \begin{problem}[Geometric Chernoff convergence for large non-periodic analytic coefficients]\label{prob:6b}
 Construct an explicit Chernoff family $(S(\tau))_{\tau\ge 0}$ on $\UCb$ (making no circular use of
-$e^{tL}$ or resolvents of $L$) achieving operator-norm geometric convergence
-$\norm{S(t/n)^n-e^{tL}}_{\UCb\to\UCb}\le Cq^{-n}$ ($q>1$) for all real-analytic coefficients $a,b,c$
+$e^{tL}$ or resolvents of $L$) achieving operator-norm geometric convergence, in the sense that
+for every compact interval $[t_0,T]\subset(0,\infty)$ there exist $C>0$ and $q>1$ (depending on
+$t_0$ and $T$) with
+\[
+\sup_{t\in[t_0,T]}\norm{S(t/n)^n-e^{tL}}_{\UCb\to\UCb}\le Cq^{-n}\qquad(n\ge1),
+\]
+for all real-analytic coefficients $a,b,c$
 that are bounded and holomorphic in a strip $\{\abs{\Imag z}<\delta\}$ with $\inf_{\R} a>0$, without
 assuming spatial periodicity or finite Fourier--Stieltjes norm on $\R$ (covering, for example, fronts
 such as $c(x)=\tanh x$).
@@ -222,7 +228,10 @@ follows by dominated convergence.
 \end{proof}
 
 Nevertheless, first-order one-step consistency ($\beta=1$) \emph{is} forced by~\eqref{eq:H} in the
-commuting normal setting, as we again prove on paper without formalization:
+commuting skew-adjoint setting. We prove this on paper; the scalar one-step estimate on which the
+proof rests is formalized in Lean
+(\lean{ChernoffProductNotes.QuantitativeNeklyudov.commuting_skewAdjoint_oneStep_linear}), while the
+summation over coordinates is carried out on paper.
 
 \begin{proposition}\label{prop:7anormal}
 In the Hilbert-space setting of Proposition~\ref{prop:7a}, let $(F(s))_{s\ge 0}$ be any family of
@@ -241,14 +250,59 @@ every coordinate, and summing in $\ell^2(\N)$ proves the inequality; sharpness i
 Proposition~\ref{prop:7a}.
 \end{proof}
 
-\noindent By a dyadic spectral decomposition in $W=I+\abs{L}^2$, Proposition~\ref{prop:7anormal}
-extends with a universal constant to any normal generator $L$ and contraction family $F(s)$ commuting
-with the spectral measure of $L$. Removing commutativity leads to the following open question.
+The linear exponent relies on the absence of dissipation. For dissipative normal generators the
+sharp exponent is $2/3$.
+
+\begin{proposition}\label{prop:7adiss}
+On $X=\ell^2(\N)$, let $(Lf)_k=\lambda_kf_k$ with $\lambda_k=-\mu_k+i\omega_k$, $\mu_k\ge0$,
+$\omega_k\in\R$, put $W_k=1+\abs{\lambda_k}^2$ and $\norm f_{D(L^2)}=\norm{(W_kf_k)_k}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $(F(s))_{s\ge0}$ is a family of diagonal contractions satisfying \eqref{eq:H}, then for
+$0<s\le\min(T/4,1/8)$ and $f\in D(L^2)$,
+\[
+\norm{(F(s)-e^{sL})f}\le K\,s^{2/3}\norm f_{D(L^2)},\qquad
+K=\max\bigl(2,\,8eC,\,8e^2C\,T^{-2/3}\bigr).
+\]
+\item The exponent $2/3$ cannot be improved: for $\mu_k=k+1$, $\omega_k=0$, $s_k=\mu_k^{-3}$, and a
+continuous cutoff $\varphi:\R\to[0,1]$ with $\varphi=1$ on $(-\infty,1/2]$ and $\varphi=0$ on
+$[1,\infty)$, the diagonal family $F_k(s)=e^{-s\mu_k}\varphi(s/s_k)$ consists of contractions with
+$F(0)=I$, satisfies $\abs{F_k(t/n)^n-e^{-t\mu_k}}\le W_k/n$ for all $t\ge0$ and $n\ge1$ (hence
+\eqref{eq:H} with $C=1$), and
+$\abs{F_k(s_k)-e^{-s_k\mu_k}}/(s_k^{\alpha}W_k)\to\infty$ as $k\to\infty$ for every $\alpha>2/3$.
+\end{enumerate}
+\end{proposition}
+
+\noindent The scalar form of~(a) is formalized in Lean
+(\lean{ChernoffProductNotes.QuantitativeNeklyudov.commuting_dissipative_oneStep_twoThirds}), and the
+counterexample~(b) in
+\lean{ChernoffProductNotes.QuantitativeNeklyudov.dissipative_twoThirds_sharp_counterexample}; the
+passage from coordinates to $\ell^2(\N)$ is on paper. The proof of~(a) distinguishes three regimes
+for a single coordinate with $\mu=\mu_k$ and $w=e^{s\lambda_k}$. If $\mu\ge s^{-1/3}$, then
+$s^{2/3}W_k\ge1$ and the trivial bound $2$ suffices. If $2/T<\mu<s^{-1/3}$, the argument of
+Proposition~\ref{prop:7anormal} with $N=\lfloor1/(s\mu)\rfloor\ge4$, using
+$\abs w^{N-1}\ge e^{-1}$, gives the bound $4eCW_k/(N-1)\le8eC\,s^{2/3}W_k$. If $0\le\mu\le2/T$, the
+same argument with $N=\lfloor T/s\rfloor$ and $\abs w^{N-1}\ge e^{-2}$ gives
+$(8e^2C/T)\,sW_k\le 8e^2C\,T^{-2/3}s^{2/3}W_k$. In~(b), $F_k(t/n)^n=e^{-t\mu_k}$ when
+$t/n\le s_k/2$, while otherwise both terms are at most $e^{-ns_k\mu_k/2}\le2/(ens_k\mu_k)<W_k/n$;
+at $s=s_k$ the one-step error equals $e^{-1/\mu_k^2}$, so the quotient is of order
+$\mu_k^{3\alpha-2}$. A variant of the third regime, with $\abs w^{N-1}\ge e^{-T\sup_k\mu_k}$,
+shows that the linear bound $O(s)\norm f_{D(L^2)}$ persists when $\sup_k\mu_k<\infty$, that is,
+when $\Real\sigma(L)$ is bounded. In these arguments only $w=e^{s\lambda}$ has to be a scalar; a
+Neumann series controls the inverse of the $(N-1)$st power of an operator-valued fiber, so both
+propositions extend, on paper, to a normal generator $L$ and a contraction family commuting with the
+spectral measure of $L$. Removing commutativity leads to the following open question.
 
 \begin{problem}[One-step consistency from strong $D(L^2)$ rates]\label{prob:7a}
-Does the uniform convergence rate~\eqref{eq:H} imply the first-order one-step estimate
-$\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ as $s\downarrow 0$ for arbitrary contraction-valued
-families $(F(s))_{s\ge 0}$, not assumed to commute with $L$, on a general Banach space $X$?
+Let $L$ generate a contraction semigroup on a Hilbert or Banach space $X$, and let
+$(F(s))_{s\ge0}$ be a family of contractions with $F(0)=I$ satisfying~\eqref{eq:H}, not assumed to
+commute with $L$.
+\begin{enumerate}[label=(\alph*)]
+\item Does \eqref{eq:H} force the dissipative consistency bound
+$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ as $s\downarrow 0$?
+\item If $(e^{tL})_{t\ge0}$ extends to a bounded (for instance isometric) $C_0$-group
+$(e^{tL})_{t\in\R}$, does \eqref{eq:H} force the linear bound
+$\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ as $s\downarrow 0$?
+\end{enumerate}
 \end{problem}
 
 \subsection{Problem 2b: jet frames on tori}
@@ -262,30 +316,42 @@ $t^{-1}(F(t/n)^nf_m - f_m)$.
 
 While first-order operators on tori encounter a topological immersion obstruction forcing
 $P_1(\T^d)=d+2 > d+1$ for every $d\ge 2$ (proved on paper), second-order jet frames attain the local
-dimension bound $P_2(\T^d)=N_d$ in low dimensions. This equality is known from the theory of
-$2$-free maps in critical dimension: for $d\le5$, explicit free maps were recently constructed by
-R.~De~Leo (arXiv:2605.24610). We have formalized it in Lean for $d=1,2$ (for $d=2$ with
-De~Leo's frame). For $d=3$ ($N_3=10$) we use a trigonometric frame whose $2$-jet determinant factors
-symbolically, but positivity of one factor is checked only in floating point, so this case rests on
-numerical evidence that is not certified; the cases
-$d=4,5$ we have not checked independently. By Thom's jet transversality theorem one has
-$P_2(\T^d)\le N_d+d$, a bound proved on paper.
+dimension bound $P_2(\T^d)=N_d$ in every dimension. This follows from the theory of free maps in
+critical dimension: a map $g:\T^d\to\R^{N_d-1}$ is free if its first and second partial derivatives
+are linearly independent at every point, and adjoining the constant function $1$ to the components
+of a free map gives a global $2$-jet frame of size $N_d$. Free maps $\T^d\to\R^{d(d+3)/2}$ were
+constructed by R.~De~Leo for $d\le5$ \cite{DeLeo2026low}, and for all $d\ge1$ in
+\cite{DeLeo2026all}, by products of tori and cross-free maps built from quaternionic
+multiplication. We have formalized the equality $P_2(\T^d)=N_d$ in Lean for $d=1,2$ (for $d=2$ with
+De~Leo's frame). The remaining questions concern higher orders and quantitative conditioning.
 
-\begin{problem}[Global $2$-jet frames and conditioning on high-dimensional tori]\label{prob:7b}
-Does equality $P_2(\T^d)=N_d$ hold for all dimensions $d\ge6$, or is $P_2(\T^d)\ge N_d+1$ for some
-$d$ (Gromov's critical-dimension question for $2$-free maps of tori)?
-More generally, determine $P_r(\T^d)$ for orders $r\ge3$, and find the asymptotic behavior in $d$ of
-the best uniform lower bound for the smallest singular value of a normalized $N_d\times P_2(\T^d)$
-$2$-jet matrix over $\T^d$.
+\begin{problem}[Higher-order jet frames and conditioning on high-dimensional tori]\label{prob:7b}
+The fiber of $r$-jets on $\T^d$ has dimension $\binom{d+r}{r}$, so that $P_r(\T^d)\ge\binom{d+r}{r}$.
+\begin{enumerate}[label=(\alph*)]
+\item For orders $r\ge3$ and dimensions $d\ge2$, determine whether $P_r(\T^d)=\binom{d+r}{r}$.
+\item For $f=(f_1,\dots,f_{N_d})\in C^2(\T^d,\R^{N_d})$ with $\norm f_{C^2}\le1$, let $J_2[f](x)$
+be the $N_d\times N_d$ matrix whose rows are the $2$-jets of $f_1,\dots,f_{N_d}$ at $x$, and put
+\[
+\sigma_*(d)=\sup_f\ \inf_{x\in\T^d}\sigma_{\min}\bigl(J_2[f](x)\bigr),
+\]
+which is positive by the preceding paragraph. Does $\sigma_*(d)$ decay polynomially or
+exponentially as $d\to\infty$?
+\end{enumerate}
 \end{problem}
 
-\noindent Note that global \emph{nondegeneracy} everywhere on $\T^d$ is what makes
-Problem~\ref{prob:7b} nontrivial: if one forfeits uniform stability and asks merely for uniqueness of
+\noindent Uniform \emph{nondegeneracy} everywhere on $\T^d$ is what matters for stable
+reconstruction in Problem~\ref{prob:7b}(b): if one forfeits uniform stability and asks merely for uniqueness of
 continuous coefficients from exact noiseless actions $Lf_m$, then $K=N_d$ generic real-analytic test
 functions always suffice in every dimension $d$, because their $2$-jet determinant does not vanish identically and is
 therefore nonzero on a dense open subset of $\T^d$.
 
 \begin{thebibliography}{99}
+
+\bibitem{DeLeo2026low} R.~De~Leo, \emph{Free maps in critical dimension on low-dimensional tori and
+closed surfaces}, arXiv:2605.24610, 2026.
+
+\bibitem{DeLeo2026all} R.~De~Leo, \emph{Free maps in critical dimension on $\mathbb{T}^m$},
+arXiv:2609.23172, 2026.
 
 \bibitem{Madou2024open} K.~R.~Madou, I.~D.~Remizov and R.~Vafadar, \emph{Open problems in
 one-parameter operator semigroups theory}, arXiv:2410.00416, 2024.
