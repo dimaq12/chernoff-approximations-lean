@@ -20,10 +20,10 @@ schemes.
 
 | Paper | Lean modules cited |
 |---|---|
-| [Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients](papers/chernoff_problem30_rates.pdf) | `RemizovProblem30Core`, `RemizovProblem30HeatInputs`, `RemizovProblem30SemigroupLaw`, `RemizovProblem30UCbSemigroup`, `RemizovProblem30ExpLayer`, ... |
-| [Identification of differential operators from Chernoff approximations](papers/inverse_chernoff_identification.pdf) | `InverseChernoffFullTheorem`, `InverseChernoffDuhamelBias`, `InverseChernoffQuantitativeNeklyudov`, ... |
-| [A sharp order barrier for convex mixtures of positive splittings, with a qubit Lindblad example](papers/positivity_mixture_barrier_lindblad.pdf) | `PositivityMixtureStrangSharpnessAndLindbladBarrier`, `ChernoffPositivityOrderBarrier` |
-| [Three open problems in Chernoff approximation theory](papers/open_problems_chernoff_approximations.pdf) | |
+| [Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients](papers/chernoff_problem30_rates.pdf) ([RU](papers/chernoff_problem30_rates_ru.pdf)) | `RemizovProblem30Core`, `RemizovProblem30HeatInputs`, `RemizovProblem30SemigroupLaw`, `RemizovProblem30UCbSemigroup`, `RemizovProblem30ExpLayer`, ... |
+| [Identification of differential operators from Chernoff approximations](papers/inverse_chernoff_identification.pdf) ([RU](papers/inverse_chernoff_identification_ru.pdf)) | `InverseChernoffFullTheorem`, `InverseChernoffDuhamelBias`, `InverseChernoffQuantitativeNeklyudov`, ... |
+| [A sharp order barrier for convex mixtures of positive splittings, with a qubit Lindblad example](papers/positivity_mixture_barrier_lindblad.pdf) ([RU](papers/positivity_mixture_barrier_lindblad_ru.pdf)) | `PositivityMixtureStrangSharpnessAndLindbladBarrier`, `ChernoffPositivityOrderBarrier` |
+| [Three open problems in Chernoff approximation theory](papers/open_problems_chernoff_approximations.pdf) ([RU](papers/open_problems_chernoff_approximations_ru.pdf)) | |
 
 Each paper has a table mapping its formalised statements to Lean declarations. The material of
 each paper is also available in smaller repositories containing only the modules needed
@@ -73,7 +73,7 @@ All 2467 entries depend at most on the standard axioms `propext`, `Classical.cho
 | `ChernoffProductNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `scripts/` | Python scripts reproducing the numerical experiments of the papers (see `scripts/README.md`) |
-| `papers/` | the three papers and the list of open problems (`.tex`, `.pdf`, `.bib`) |
+| `papers/` | the three papers and the list of open problems in English and Russian editions (`.tex`, `.pdf`, `.bib`) |
 
 ## License
 

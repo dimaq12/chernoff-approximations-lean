@@ -20,7 +20,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\DeclareUrlCommand\lean{\urlstyle{tt}}
+\DeclareUrlCommand\lean{\urlstyle{tt}\def\UrlBreaks{\do\_\do\.}\def\UrlBigBreaks{}}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -30,7 +30,7 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\UCb}{\mathrm{UC}_b(\R)}
+\newcommand{\UCb}{UC_b(\R)}
 \newcommand{\BF}{\mathcal{BF}}
 \DeclareMathOperator{\Ann}{Ann}
 \DeclareMathOperator{\meas}{meas}
@@ -47,7 +47,8 @@
 \date{December 2026}
 
 \begin{document}
-\emergencystretch=3em
+\tolerance=2000
+\emergencystretch=4em
 
 \begin{abstract}
 We formulate three open problems, with sub-questions, on direct and inverse Chernoff
@@ -73,7 +74,7 @@ reach a genuine methodological boundary (see, for instance, the recent OPSO prob
 Madou, Remizov, and Vafadar \cite{Madou2024open}). The three problems gathered in this note grew out
 of a series of studies combining the analysis of Chernoff product formulas with machine-checked
 proof engineering in Lean~4. In the construction of explicit Chernoff functions for
-variable-coefficient differential operators on $\mathrm{UC}_b(\R)$, in the identification of
+variable-coefficient differential operators on $\UCb$, in the identification of
 generators and coefficients from Chernoff approximations, and in the analysis of splitting schemes
 with positive coefficients, formalization sharpened the boundary between what current methods prove
 and the precise analytical step that remains open.
@@ -138,8 +139,9 @@ on $\UCb$ (the smoothing and the semigroup for $\norm c_\infty\le1$) are verifie
 $C^2_{\mathrm{ucb}}(\R)=\{f\in C^2(\R):f,f''\in\UCb\}$
 (\lean{RemizovProblem30Generator.tendsto_heatSGUCb_generator_ucb}, for $c\in\UCb$ with
 $\norm c_\infty\le1$), i.e.\ $C^2_{\mathrm{ucb}}(\R)\subseteq D(A_c)$; the reverse inclusion
-$D(A_c)\subseteq C^2_{\mathrm{ucb}}(\R)$, so that $D(A_c)=C^2_{\mathrm{ucb}}(\R)$, which is closed,
-with core $C_b^\infty(\R)$, is proved on paper and not formalized). Whether allowing $D$ to adapt to $c$ rescues
+$D(A_c)\subseteq C^2_{\mathrm{ucb}}(\R)$, yielding $D(A_c)=C^2_{\mathrm{ucb}}(\R)$, closedness of
+the operator $(\partial_x^2+c,C^2_{\mathrm{ucb}}(\R))$, and the fact that $C_b^\infty(\R)$ is a core
+for $A_c$, are proved on paper and not formalized). Whether allowing $D$ to adapt to $c$ rescues
 finite-reading schemes is the subject of the following conjecture.
 
 \begin{conjecture}[Impossibility even on coefficient-dependent subspaces]\label{conj:7}
@@ -168,17 +170,16 @@ periodicity restrictions (see the discussion after Problem~\ref{prob:7}), and th
 remove them.
 
 \begin{problem}[Geometric Chernoff convergence for large non-periodic analytic coefficients]\label{prob:7}
-Construct an explicit Chernoff family $(S(\tau))_{\tau\ge 0}$ on $\UCb$ (making no circular use of
-$e^{tL}$ or resolvents of $L$) achieving operator-norm geometric convergence, in the sense that
-for every compact interval $[t_0,T]\subset(0,\infty)$ there exist $C>0$ and $q>1$ (depending on
-$t_0$ and $T$) with
+For any real-analytic coefficients $a,b,c$ that are bounded and holomorphic in some strip
+$\{\abs{\Imag z}<\delta\}$ ($\delta>0$) with $\inf_{\R} a>0$---without assuming spatial periodicity
+or finite Fourier--Stieltjes norm on $\R$ (covering, for example, fronts such as $c(x)=\tanh x$)---construct
+an explicit Chernoff family $(S(\tau))_{\tau\ge 0}$ on $\UCb$ (making no circular use of $e^{tL}$ or
+resolvents of $L$) achieving operator-norm geometric convergence, in the sense that for every choice
+of such coefficients $a,b,c$ and every compact interval $[t_0,T]\subset(0,\infty)$ there exist
+$C>0$ and $q>1$ (depending on $t_0$, $T$, and the coefficients $a,b,c$) with
 \[
-\sup_{t\in[t_0,T]}\norm{S(t/n)^n-e^{tL}}_{\UCb\to\UCb}\le Cq^{-n}\qquad(n\ge1),
+\sup_{t\in[t_0,T]}\norm{S(t/n)^n-e^{tL}}_{\UCb\to\UCb}\le Cq^{-n}\qquad(n\ge1).
 \]
-for all real-analytic coefficients $a,b,c$
-that are bounded and holomorphic in a strip $\{\abs{\Imag z}<\delta\}$ with $\inf_{\R} a>0$, without
-assuming spatial periodicity or finite Fourier--Stieltjes norm on $\R$ (covering, for example, fronts
-such as $c(x)=\tanh x$).
 \end{problem}
 
 \noindent For the model variable diffusion $a(x)=a_0+\eps\cos x$ with $\eps$ small and $b=c=0$, an
@@ -335,21 +336,39 @@ form in which the semigroup and its resolvent enter through their standard prope
 \lean{ChernoffProductNotes.QuantitativeNeklyudov.noncommuting_dissipative_oneStep_twoThirds}, with
 the resolvent step as \lean{ChernoffProductNotes.QuantitativeNeklyudov.yosida_precursor_defect}.
 
-\begin{problem}[One-step consistency without a bound on $F(s)$]\label{prob:8a}
+\begin{problem}[One-step consistency without a uniform bound on $F(s)$]\label{prob:8a}
 Let $T>0$, let $L$ generate a $C_0$-semigroup on a Banach space $X$, and let
 $(F(s))_{s\ge0}\subset\mathcal L(X)$ be bounded linear operators with $F(0)=I$ satisfying~\eqref{eq:H}
-for some $C\ge0$, with no assumption of contractivity $\norm{F(s)}\le1$, of uniform power-boundedness
-$\sup_{k,s}\norm{F(s)^k}<\infty$, or of $\sup_{0<s\le s_0}\norm{F(s)}<\infty$.
+for some $C\ge0$, without assuming contractivity $\norm{F(s)}\le1$, uniform power-boundedness
+$\sup_{k,s}\norm{F(s)^k}<\infty$, or local uniform boundedness $\sup_{0<s\le s_0}\norm{F(s)}<\infty$.
+Without $\sup_{0<s\le s_0}\norm{F(s)}<\infty$, the uniform operator-level bounds
+$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ and $O(s)\norm f_{D(L^2)}$ fail even for a
+unitary $C_0$-group on $\ell^2(\N)=\bigoplus_{m\ge1}\C^2$: choosing block frequencies $\omega_m\to\infty$
+with $C(1+\omega_m^2)\ge2^{m+2}\max(T,1)$ and setting $F(s)$ on the $m$-th $2\times2$ block equal to
+$\frac12C(1+\omega_m^2)\bigl(\begin{array}{@{}cc@{}}0&1\\[-2pt]0&0\end{array}\bigr)$ on pairwise disjoint
+step intervals $I_m=(2^{-m-1},2^{-m})$ (and $e^{sL}$ elsewhere), nilpotency $F_m(s)^2=0$ yields~\eqref{eq:H}
+for all $n\ge1$, whereas $\sup_{0\ne f\in D(L^2)}\norm{(F(s)-e^{sL})f}/\norm f_{D(L^2)}\ge C/2$ on
+every $I_m$. (By contrast, if $s\mapsto F(s)x$ is strongly continuous on all of $X$, the
+Banach--Steinhaus theorem automatically implies $\sup_{0\le s\le s_0}\norm{F(s)}<\infty$, which is
+covered by Theorem~\ref{thm:8anoncomm}.)
 \begin{enumerate}[label=(\alph*)]
-\item If $L$ generates a contraction semigroup, does \eqref{eq:H} force
-$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ as $s\downarrow0$?
-\item If $(e^{tL})$ extends to a $C_0$-group, does \eqref{eq:H} force
-$\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ as $s\downarrow0$?
+\item \emph{(Pointwise bounds.)} Assuming $s\mapsto F(s)f$ is continuous on $[0,T]$ for each
+$f\in D(L^2)$ (which bounds $\norm{F(s)}_{D(L^2)\to X}$ but not $\norm{F(s)}_{X\to X}$, and rules out
+discontinuous nilpotent jumps as above), does \eqref{eq:H} force the pointwise estimate
+$\norm{(F(s)-e^{sL})f}=O_f(s^{2/3})$ as $s\downarrow0$ when $L$ generates a contraction semigroup,
+and $\norm{(F(s)-e^{sL})f}=O_f(s)$ when $(e^{tL})$ extends to a $C_0$-group, with the implicit
+constant allowed to depend on $f\in D(L^2)$?
+\item \emph{(Polynomial norm growth.)} Under a polynomial growth bound $\norm{F(s)}\le M s^{-\alpha}$
+($0<s\le s_0$) with $M>0$ and $0<\alpha<1$, does \eqref{eq:H} force the uniform bounds
+$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ (for contraction semigroups) and
+$\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ (for $C_0$-groups) as $s\downarrow0$---or the
+corresponding pointwise bounds $O_f(s^{2/3})$ and $O_f(s)$---beyond the direct bounds
+$O(s^{2/3-\alpha})$ ($\alpha<2/3$) and $O(s^{1-\alpha})$ from the proof of
+Theorem~\ref{thm:8anoncomm}?
 \end{enumerate}
-For bounded $L$ the operator-norm analogue holds, with order $s^2$
-(\lean{ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_forces_quadratic_tangency}).
-Theorem~\ref{thm:8anoncomm} answers both questions as soon as $\sup_{0<s\le s_0}\norm{F(s)}<\infty$;
-the difficulty is that~\eqref{eq:H} controls $F(s)$ only on $D(L^2)$.
+For bounded $L$ the operator-norm analogue holds without any norm bound on $F(s)$, with order $s^2$
+(\lean{ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_forces_quadratic_tangency}); for
+unbounded $L$ the difficulty is that~\eqref{eq:H} controls $F(s)$ only on $D(L^2)$.
 \end{problem}
 
 \subsection{Problem 2b: jet frames on tori}
