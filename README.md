@@ -1,5 +1,9 @@
 # Chernoff approximations in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25173366.svg)](https://doi.org/10.5281/zenodo.25173366)
+
+Author: Dmitry Serikov (dmitry.serikoff@gmail.com) · Repository: https://github.com/dimaq12/chernoff-approximations-lean · Zenodo DOI: [10.5281/zenodo.25173366](https://doi.org/10.5281/zenodo.25173366) (all versions: [10.5281/zenodo.25173365](https://doi.org/10.5281/zenodo.25173365))
+
 The Lean 4 library `ChernoffProductNotes` with the formalisations accompanying two papers on
 Chernoff approximations of $C_0$-semigroups and a list of open problems. Topics: Remizov's
 Problem 30 on Chernoff approximations on $UC_b(\mathbb R)$ (an impossibility theorem for
