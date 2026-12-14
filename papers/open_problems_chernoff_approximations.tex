@@ -52,9 +52,10 @@
 \begin{abstract}
 We formulate three open problems, with sub-questions, on direct and inverse Chernoff
 approximation: coefficient-dependent dense subspaces and explicit Chernoff functions for large
-analytic coefficients in Remizov's Problem~30; one-step consistency from convergence rates,
-beyond the sharp $s^{2/3}$ threshold of the commuting dissipative case, together with
-higher-order jet frames on tori, in the identification of generators from Chernoff
+analytic coefficients in Remizov's Problem~30; one-step consistency from convergence rates for
+families without a uniform bound, the case of nonexpansive families being settled, without
+commutativity, with the sharp exponents $2/3$ and $1$, together with conditioning of jet frames on
+tori, in the identification of generators from Chernoff
 approximations; and convex mixtures of splittings with nonnegative coefficients, for which the
 averaged third-order defect is at least $1/(12k^2)$, with equality only for the $k$-fold Strang
 composition. Each problem is accompanied by the partial results that motivate it; some of these
@@ -102,7 +103,7 @@ The Lean sources are available at \url{https://github.com/dimaq12/chernoff-appro
 \# & Problem & Partial result & Status\\
 \midrule
 1 & dependent subspaces in Remizov's Problem~30 & finite-reading obstruction & formalized in Lean\\
-2 & tangency from rates; jet frames on tori & the $s^{2/3}$ threshold & partly formalized\\
+2 & tangency from rates; jet frames on tori & exponents $2/3$ and $1$ & partly formalized\\
 3 & mixtures of positive splittings & sharp barrier $1/(12k^2)$ & formalized in Lean\\
 \bottomrule
 \end{tabular}
@@ -133,16 +134,20 @@ invariance of $\UCb$, and extension to a strongly continuous semigroup of bounde
 on $\UCb$ (the smoothing and the semigroup for $\norm c_\infty\le1$) are verified in \lean{RemizovProblem30UCbSemigroup.lipschitzWith_heatSG},
 \lean{RemizovProblem30UCbSemigroup.heatSGBounded_mem_ucb},
 \lean{RemizovProblem30UCbSemigroup.heatSGUCb_add}, and
-\lean{RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero}; its generator acts as $f''+cf$ on
-$C^2$ functions with $f,f''\in\UCb$ (\lean{RemizovProblem30Generator.tendsto_heatSGUCb_generator_ucb},
-for $c\in\UCb$), while the description of the full generator domain as a closure, the classical
-Dyson--Phillips theorem, is not formalized). Whether allowing $D$ to adapt to $c$ rescues
+\lean{RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero}; its generator $A_c$ acts as $f''+cf$ on
+$C^2_{\mathrm{ucb}}(\R)=\{f\in C^2(\R):f,f''\in\UCb\}$
+(\lean{RemizovProblem30Generator.tendsto_heatSGUCb_generator_ucb}, for $c\in\UCb$ with
+$\norm c_\infty\le1$), i.e.\ $C^2_{\mathrm{ucb}}(\R)\subseteq D(A_c)$; the reverse inclusion
+$D(A_c)\subseteq C^2_{\mathrm{ucb}}(\R)$, so that $D(A_c)=C^2_{\mathrm{ucb}}(\R)$, which is closed,
+with core $C_b^\infty(\R)$, is proved on paper and not formalized). Whether allowing $D$ to adapt to $c$ rescues
 finite-reading schemes is the subject of the following conjecture.
 
-\begin{conjecture}[Impossibility even on coefficient-dependent subspaces]\label{conj:6a}
-Let $S$ be a finite-reading Chernoff family for $L_c=\partial_x^2+c$ on $\UCb$, meaning that for each
-$n\ge 1$, $f\in\UCb$, and $x\in\R$, the value $(S_c(t/n)^nf)(x)$ depends on $c$ only through
-finitely many adaptively queried point values $c(x_j)$. Define the fast-convergence subspace
+\begin{conjecture}[Impossibility even on coefficient-dependent subspaces]\label{conj:7}
+Fix $t>0$. Let $S$ assign to each $c\in\UCb$ bounded linear operators $S_c(\tau)\in\mathcal L(\UCb)$,
+$\tau\ge0$, such that for each $n\ge1$ and $x\in\R$ the functional $f\mapsto(S_c(t/n)^nf)(x)$
+depends on $c$ only through finitely many adaptively queried values $c(x_j)$, where the query points
+depend on $(n,t,x)$ and on $c(x_1),\dots,c(x_{j-1})$, but not on $f$. Define the fast-convergence
+subspace (a linear subspace, by linearity of $S_c(t/n)^n-e^{tL_c}$)
 $E_c(S)=\bigl\{f\in\UCb:\exists q>1,\ \norm{S_c(t/n)^nf-e^{tL_c}f}=O(q^{-n})\bigr\}$. Then there
 exists $c\in\UCb$ with $\norm c_\infty\le\frac12$ for which $E_c(S)$ fails to be dense in $\UCb$;
 more strongly, we conjecture that $E_c(S)=\{0\}$ for a comeagre (dense $G_\delta$) set of potentials
@@ -159,10 +164,10 @@ must therefore encode fine roughness of $c$, which a finite-reading operator can
 
 At the opposite regular extreme---when $a,b,c$ are real-analytic in a complex strip---geometric
 convergence in the uniform norm of $\UCb$ has so far been proved only under smallness and
-periodicity restrictions (see the discussion after Problem~\ref{prob:6b}), and the open problem is to
+periodicity restrictions (see the discussion after Problem~\ref{prob:7}), and the open problem is to
 remove them.
 
-\begin{problem}[Geometric Chernoff convergence for large non-periodic analytic coefficients]\label{prob:6b}
+\begin{problem}[Geometric Chernoff convergence for large non-periodic analytic coefficients]\label{prob:7}
 Construct an explicit Chernoff family $(S(\tau))_{\tau\ge 0}$ on $\UCb$ (making no circular use of
 $e^{tL}$ or resolvents of $L$) achieving operator-norm geometric convergence, in the sense that
 for every compact interval $[t_0,T]\subset(0,\infty)$ there exist $C>0$ and $q>1$ (depending on
@@ -195,15 +200,16 @@ coefficients of a differential generator---two natural open problems emerge, one
 and one differential-topological.
 
 \subsection{Problem 2a: one-step tangency from rates}
-Let $L$ generate a strongly continuous contraction semigroup $(e^{tL})_{t\ge 0}$ on a Banach space
-$X$, and let $(F(s))_{s\ge0}$ be a family of contractions on $X$ with $F(0)=I$. In the spirit of
+Fix $T>0$ and $C\ge0$. Let $L$ generate a strongly continuous semigroup $(e^{tL})_{t\ge 0}$ on a
+Banach space $X$, and let $(F(s))_{s\ge0}$ be a family with $F(0)=I$ of maps $F(s):X\to X$, each
+either a bounded linear operator or a map with Lipschitz constant at most one. In the spirit of
 quantitative converses to Chernoff's theorem (cf.\ Neklyudov's qualitative inversion of Chernoff's theorem \cite{Neklyudov2008}), suppose
 that the Chernoff powers converge uniformly on $[0,T]$ at rate $O(1/n)$ on the second domain $D(L^2)$:
 \begin{equation}\label{eq:H}
 \sup_{0\le t\le T}\norm{F(t/n)^nf-e^{tL}f}\le\frac Cn\norm f_{D(L^2)}\qquad(f\in D(L^2),\ n\ge1),
 \end{equation}
-where we set $\norm f_{D(L^2)}=\norm{(I+\abs L^2)f}$ when $L$ is normal on a Hilbert space (and use
-the standard iterated graph norm on general Banach spaces). When $L$ is a \emph{bounded} generator, a
+where we set $\norm f_{D(L^2)}=\norm{(I+\abs L^2)f}$ when $L$ is normal on a Hilbert space (and
+$\norm f_{D(L^2)}=\norm f+\norm{Lf}+\norm{L^2f}$ on general Banach spaces). When $L$ is a \emph{bounded} generator, a
 uniform operator-norm rate $\norm{F(t/n)^n-e^{tL}}\le C/n$ on $[0,T]$ is equivalent to quadratic
 one-step tangency $F(s)=e^{sL}+O(s^2)$ as $s\downarrow 0$, even without assuming power-boundedness of
 $F$ a priori; both directions are formalized in Lean
@@ -213,7 +219,7 @@ unbounded generators, by contrast, \eqref{eq:H} does \emph{not} force quadratic 
 on $D(L^2)$, nor consistency of any order $s^\beta$ with $\beta>1$, as the following proposition (proved on
 paper, not formalized) shows:
 
-\begin{proposition}\label{prop:7a}
+\begin{proposition}\label{prop:8a}
 On $X=\ell^2(\N)$, let $(Lf)_k=i\omega_kf_k$ with real frequencies $\omega_k\to\infty$, put
 $W_k=1+\omega_k^2$ and $s_k=2T/(CW_k)$ for fixed $T,C>0$, and define
 $F(s)f=\bigl(e^{is\omega_k}m(s/s_k)f_k\bigr)_{k\in\N}$, where $m:[0,\infty)\to[-1,1]$ is continuous,
@@ -240,11 +246,11 @@ proof rests is formalized in Lean
 (\lean{ChernoffProductNotes.QuantitativeNeklyudov.commuting_skewAdjoint_oneStep_linear}), while the
 summation over coordinates is carried out on paper.
 
-\begin{proposition}\label{prop:7anormal}
-In the Hilbert-space setting of Proposition~\ref{prop:7a}, let $(F(s))_{s\ge 0}$ be any family of
+\begin{proposition}\label{prop:8anormal}
+In the Hilbert-space setting of Proposition~\ref{prop:8a}, let $(F(s))_{s\ge 0}$ be any family of
 diagonal contractions satisfying \eqref{eq:H}. Then
 $\norm{(F(s)-e^{sL})f}\le(8C/T)\,s\norm f_{D(L^2)}$ for all $f\in D(L^2)$ and $0<s\le T/4$, and by
-Proposition~\ref{prop:7a} the linear exponent $1$ is sharp.
+Proposition~\ref{prop:8a} the linear exponent $1$ is sharp.
 \end{proposition}
 
 \begin{proof}
@@ -254,13 +260,13 @@ $\abs{a^{N-1}-1}\le CW/(N-1)$. When $CW/(N-1)\le1/2$, we have $\abs a^{N-1}\ge1/
 $\abs{a-1}=\abs{a^N-a^{N-1}}/\abs a^{N-1}\le4CW/(N-1)$; when $CW/(N-1)>1/2$, the contraction estimate
 $\abs{a-1}\le2<4CW/(N-1)$ gives the same bound. Using $N-1\ge T/(2s)$ yields $\abs{a-1}\le8CWs/T$ on
 every coordinate, and summing in $\ell^2(\N)$ proves the inequality; sharpness is
-Proposition~\ref{prop:7a}.
+Proposition~\ref{prop:8a}.
 \end{proof}
 
 The linear exponent relies on the absence of dissipation. For dissipative normal generators the
 sharp exponent is $2/3$.
 
-\begin{proposition}\label{prop:7adiss}
+\begin{proposition}\label{prop:8adiss}
 On $X=\ell^2(\N)$, let $(Lf)_k=\lambda_kf_k$ with $\lambda_k=-\mu_k+i\omega_k$, $\mu_k\ge0$,
 $\omega_k\in\R$, put $W_k=1+\abs{\lambda_k}^2$ and $\norm f_{D(L^2)}=\norm{(W_kf_k)_k}$.
 \begin{enumerate}[label=(\alph*)]
@@ -286,7 +292,7 @@ counterexample~(b) in
 passage from coordinates to $\ell^2(\N)$ is on paper. The proof of~(a) distinguishes three regimes
 for a single coordinate with $\mu=\mu_k$ and $w=e^{s\lambda_k}$. If $\mu\ge s^{-1/3}$, then
 $s^{2/3}W_k\ge1$ and the trivial bound $2$ suffices. If $2/T<\mu<s^{-1/3}$, the argument of
-Proposition~\ref{prop:7anormal} with $N=\lfloor1/(s\mu)\rfloor\ge4$, using
+Proposition~\ref{prop:8anormal} with $N=\lfloor1/(s\mu)\rfloor\ge4$, using
 $\abs w^{N-1}\ge e^{-1}$, gives the bound $4eCW_k/(N-1)\le8eC\,s^{2/3}W_k$. If $0\le\mu\le2/T$, the
 same argument with $N=\lfloor T/s\rfloor$ and $\abs w^{N-1}\ge e^{-2}$ gives
 $(8e^2C/T)\,sW_k\le 8e^2C\,T^{-2/3}s^{2/3}W_k$. In~(b), $F_k(t/n)^n=e^{-t\mu_k}$ when
@@ -297,19 +303,53 @@ shows that the linear bound $O(s)\norm f_{D(L^2)}$ persists when $\sup_k\mu_k<\i
 when $\Real\sigma(L)$ is bounded. In these arguments only $w=e^{s\lambda}$ has to be a scalar; a
 Neumann series controls the inverse of the $(N-1)$st power of an operator-valued fiber, so both
 propositions extend, on paper, to a normal generator $L$ and a contraction family commuting with the
-spectral measure of $L$. Removing commutativity leads to the following open question.
+spectral measure of $L$.
 
-\begin{problem}[One-step consistency from strong $D(L^2)$ rates]\label{prob:7a}
-Let $L$ generate a contraction semigroup on a Hilbert or Banach space $X$, and let
-$(F(s))_{s\ge0}$ be a family of contractions with $F(0)=I$ satisfying~\eqref{eq:H}, not assumed to
-commute with $L$.
+Commutativity is in fact not needed.
+
+\begin{theorem}[One-step consistency without commutativity]\label{thm:8anoncomm}
+Let $F(s):X\to X$ \textup{(}$s\ge0$\textup{)} have Lipschitz constant at most one and
+satisfy~\eqref{eq:H} with $\norm f_{D(L^2)}=\norm f+\norm{Lf}+\norm{L^2f}$.
 \begin{enumerate}[label=(\alph*)]
-\item Does \eqref{eq:H} force the dissipative consistency bound
-$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ as $s\downarrow 0$?
-\item If $(e^{tL})_{t\ge0}$ extends to a bounded (for instance isometric) $C_0$-group
-$(e^{tL})_{t\in\R}$, does \eqref{eq:H} force the linear bound
-$\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ as $s\downarrow 0$?
+\item If $(e^{tL})$ extends to a $C_0$-group and $M_T=\sup_{0\le t\le T}\norm{e^{-tL}}$, then
+$\norm{(F(s)-e^{sL})f}\le(4CM_T/T)\,s\norm f_{D(L^2)}$ for $f\in D(L^2)$ and $0<s\le T/4$.
+\item If $(e^{tL})$ is a contraction semigroup, then for $f\in D(L^2)$ and $0<s\le\min(T/4,1/8)$,
+\[
+\norm{(F(s)-e^{sL})f}\le\bigl(3+12C\max(1,T^{-2/3})\bigr)s^{2/3}\norm f_{D(L^2)}.
+\]
 \end{enumerate}
+\end{theorem}
+
+\noindent For~(a), put $N=\lfloor T/s\rfloor$ and $g=e^{-(N-1)sL}f$; then
+$(F(s)-e^{sL})f=\bigl(F(s)(e^{(N-1)sL}g)-F(s)(F(s)^{N-1}g)\bigr)+\bigl(F(s)^Ng-e^{NsL}g\bigr)$, and
+\eqref{eq:H} at $t=(N-1)s$ and $t=Ns$ bounds both terms. For~(b), with $J_r=(I-rL)^{-1}$ and
+$g=(2I-J_r)f$ one has $e^{rL}g-f=-\int_0^rue^{uL}L^2f\,du-r^2e^{rL}J_rL^2f$, hence
+$\norm{e^{rL}g-f}\le\frac32r^2\norm{L^2f}$; with $N=\min(\lfloor T/s\rfloor,\lfloor s^{-2/3}\rfloor)$
+and $r=(N-1)s\le s^{1/3}$, the same decomposition together with the two terms
+$F(s)f-F(s)(e^{rL}g)$ and $e^{sL}(e^{rL}g-f)$ gives the bound. The complete proof is given in the
+companion paper on inverse Chernoff identification. By Propositions~\ref{prop:8a}
+and~\ref{prop:8adiss}(b) both exponents are sharp. If the Lipschitz constant of $F(s)$ is at most
+$M\ge1$, the bounds are multiplied by $(1+M)/2$. The theorem is formalized in Lean, in an abstract
+form in which the semigroup and its resolvent enter through their standard properties, as
+\lean{ChernoffProductNotes.QuantitativeNeklyudov.noncommuting_group_oneStep_linear} and
+\lean{ChernoffProductNotes.QuantitativeNeklyudov.noncommuting_dissipative_oneStep_twoThirds}, with
+the resolvent step as \lean{ChernoffProductNotes.QuantitativeNeklyudov.yosida_precursor_defect}.
+
+\begin{problem}[One-step consistency without a bound on $F(s)$]\label{prob:8a}
+Let $T>0$, let $L$ generate a $C_0$-semigroup on a Banach space $X$, and let
+$(F(s))_{s\ge0}\subset\mathcal L(X)$ be bounded linear operators with $F(0)=I$ satisfying~\eqref{eq:H}
+for some $C\ge0$, with no assumption of contractivity $\norm{F(s)}\le1$, of uniform power-boundedness
+$\sup_{k,s}\norm{F(s)^k}<\infty$, or of $\sup_{0<s\le s_0}\norm{F(s)}<\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item If $L$ generates a contraction semigroup, does \eqref{eq:H} force
+$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ as $s\downarrow0$?
+\item If $(e^{tL})$ extends to a $C_0$-group, does \eqref{eq:H} force
+$\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ as $s\downarrow0$?
+\end{enumerate}
+For bounded $L$ the operator-norm analogue holds, with order $s^2$
+(\lean{ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_forces_quadratic_tangency}).
+Theorem~\ref{thm:8anoncomm} answers both questions as soon as $\sup_{0<s\le s_0}\norm{F(s)}<\infty$;
+the difficulty is that~\eqref{eq:H} controls $F(s)$ only on $D(L^2)$.
 \end{problem}
 
 \subsection{Problem 2b: jet frames on tori}
@@ -323,31 +363,44 @@ $t^{-1}(F(t/n)^nf_m - f_m)$.
 
 While first-order operators on tori encounter a topological immersion obstruction forcing
 $P_1(\T^d)=d+2 > d+1$ for every $d\ge 2$ (proved on paper), second-order jet frames attain the local
-dimension bound $P_2(\T^d)=N_d$ in every dimension. This follows from the theory of free maps in
+dimension bound $P_2(\T^d)=N_d$ (formalized here for $d=1,2$; announced for every $d$ in
+\cite{DeLeo2026all}). This follows from the theory of free maps in
 critical dimension: a map $g:\T^d\to\R^{N_d-1}$ is free if its first and second partial derivatives
 are linearly independent at every point, and adjoining the constant function $1$ to the components
 of a free map gives a global $2$-jet frame of size $N_d$. Free maps $\T^d\to\R^{d(d+3)/2}$ were
-constructed by R.~De~Leo for $d\le5$ \cite{DeLeo2026low}, and for all $d\ge1$ in
-\cite{DeLeo2026all}, by products of tori and cross-free maps built from quaternionic
-multiplication. We have formalized the equality $P_2(\T^d)=N_d$ in Lean for $d=1,2$ (for $d=2$ with
+constructed by R.~De~Leo for $d\le5$ \cite{DeLeo2026low}, and, in the preprint \cite{DeLeo2026all}
+(not yet refereed; we have not verified its proofs), for all $d\ge1$, by products of tori and
+cross-free maps built from quaternionic multiplication. We have formalized the equality $P_2(\T^d)=N_d$ in Lean for $d=1,2$ (for $d=2$ with
 De~Leo's frame). The remaining questions concern higher orders and quantitative conditioning.
 
-\begin{problem}[Higher-order jet frames and conditioning on high-dimensional tori]\label{prob:7b}
+\begin{problem}[Higher-order jet frames and conditioning on high-dimensional tori]\label{prob:8b}
 The fiber of $r$-jets on $\T^d$ has dimension $\binom{d+r}{r}$, so that $P_r(\T^d)\ge\binom{d+r}{r}$.
 \begin{enumerate}[label=(\alph*)]
 \item For orders $r\ge3$ and dimensions $d\ge2$, determine whether $P_r(\T^d)=\binom{d+r}{r}$.
-\item For $f=(f_1,\dots,f_{N_d})\in C^2(\T^d,\R^{N_d})$ with $\norm f_{C^2}\le1$, let $J_2[f](x)$
-be the $N_d\times N_d$ matrix whose rows are the $2$-jets of $f_1,\dots,f_{N_d}$ at $x$, and put
+\item Let $\T^d=(\R/2\pi\mathbb Z)^d$. For $f=(f_1,\dots,f_{N_d})\in C^2(\T^d,\R^{N_d})$ let
+$J_2[f](x)$ be the $N_d\times N_d$ matrix whose $m$-th row is
+$\bigl(f_m,\ \partial_1f_m,\dots,\partial_df_m,\ \partial_1^2f_m,\dots,\partial_d^2f_m,\
+(\partial_i\partial_jf_m)_{i<j}\bigr)(x)$ (no factor $\frac12$ on the diagonal), normalize by the
+componentwise norm $\norm f_{C^2}=\max_{1\le m\le N_d}\max_{\abs\alpha\le2}\norm{\partial^\alpha f_m}_\infty$,
+and put
 \[
-\sigma_*(d)=\sup_f\ \inf_{x\in\T^d}\sigma_{\min}\bigl(J_2[f](x)\bigr),
+\sigma_*(d)=\sup_{\norm f_{C^2}\le1}\ \min_{x\in\T^d}\sigma_{\min}\bigl(J_2[f](x)\bigr).
 \]
-which is positive by the preceding paragraph. Does $\sigma_*(d)$ decay polynomially or
-exponentially as $d\to\infty$?
+(Measuring $\partial^\alpha f$ in the Euclidean norm of $\R^{N_d}$ instead changes $\sigma_*(d)$ by at
+most the factor $N_d^{1/2}\asymp d$.) By compactness $\sigma_*(d)>0$ exactly when a $C^2$ frame exists,
+so $\sigma_*(d)>0$ for $d\le2$ and, by \cite{DeLeo2026all}, for all $d$.
+(i) Give a self-contained proof, independent of the preprint \cite{DeLeo2026all}, of a polynomial
+lower bound $\sigma_*(d)\ge c\,d^{-\gamma}$ for $d\ge3$, or show that $\sigma_*(d)$ decays faster than
+every power of $d$.
+(ii) Determine the exponent $\gamma=\lim_{d\to\infty}\bigl(-\log\sigma_*(d)/\log d\bigr)$, if it exists.
+(Product constructions on $(\T^2)^{d/2}$ with block-triangular jet matrices are a natural route to~(i);
+we have not verified that any such construction gives a frame in the critical dimension $N_d$, and we
+claim no lower bound.)
 \end{enumerate}
 \end{problem}
 
 \noindent Uniform \emph{nondegeneracy} everywhere on $\T^d$ is what matters for stable
-reconstruction in Problem~\ref{prob:7b}(b): if one forfeits uniform stability and asks merely for uniqueness of
+reconstruction in Problem~\ref{prob:8b}(b): if one forfeits uniform stability and asks merely for uniqueness of
 continuous coefficients from exact noiseless actions $Lf_m$, then $K=N_d$ generic real-analytic test
 functions always suffice in every dimension $d$, because their $2$-jet determinant does not vanish identically and is
 therefore nonzero on a dense open subset of $\T^d$.
@@ -394,19 +447,35 @@ $e^{b\tau\mathcal D}$, $b\ge0$, and for a driven, damped qubit, the averaged res
 by an explicit state and functional; the resulting coefficient inequality is formalized
 (\lean{ChernoffProductNotes.PositivityMixtureSharp.qubit_gksl_mixture_word_residual_lower_bound}).
 On paper it gives the local error bound
-$\norm{\Phi_\tau(\rho_0)-e^{\tau\mathcal L}\rho_0}_1\ge\sqrt2\,\tau^3/(108k^2)$ for
-$0<\tau\le1/(20k^2\Lambda^4)$, where $\Lambda=\frac12\max_r\sum_i\abs{a_{r,i}}+4\sqrt2$ depends on
-the total Hamiltonian time.
+$\norm{\Phi_\tau(\rho_0)-e^{\tau\mathcal L}\rho_0}_1\ge\tau^3/(54k^2)$ for
+$0<\tau\le1/(20k^2\Lambda^4)$, where $\Lambda=\frac12\max\{\sum_i\abs{a_{r,i}}:w_r>0\}+4\sqrt2$ depends
+on the total Hamiltonian time, and, in the interaction picture, using that $e^{\theta\mathcal H}$ is
+$4\pi$-periodic, the bound
+$\norm{\Phi_\tau(\rho_0)-e^{\tau\mathcal L}\rho_0}_1\ge\tau^3/(36k^2)$ for $0<\tau\le c/k^2$ with an
+absolute constant $c$, with no restriction on the Hamiltonian steps. Since the diamond norm of
+$\Phi_\tau-e^{\tau\mathcal L}$ dominates the trace norm of its value at $\rho_0$, both bounds also
+apply to the diamond-norm local error.
 
 \begin{problem}[Mixtures of positive splittings]\label{prob:9}
 \begin{enumerate}[label=(\alph*)]
-\item For compositions of $p\ge3$ flows $e^{b^{(1)}\tau B_1}\cdots e^{b^{(p)}\tau B_p}$ with all
-coefficients nonnegative, and convex mixtures of them, find a third-order functional that is affine
-in the word coefficients, determine its sharp lower bound in terms of the number of active slots, and
-identify the extremal compositions.
-\item In the Lindblad setting, can the lower bound for the local error of completely positive
-mixtures be made independent of the total Hamiltonian time $\max_r\sum_i\abs{a_{r,i}}$, for
-instance by controlling the remainder in the diamond norm through contractivity?
+\item For multistage products
+\[
+\prod_{i=1}^m\bigl(e^{b_i^{(1)}\tau B_1}\cdots e^{b_i^{(p)}\tau B_p}\bigr),\qquad p\ge3,\quad
+b_i^{(q)}\ge0,\quad \sum_ib_i^{(q)}=1,
+\]
+let $k_q=\#\{i:b_i^{(q)}>0\}$ (after merging adjacent identical
+flows) and let $\Delta_{q,q'}$ be the Blanes--Casas functional of the two-flow projection onto
+$(B_q,B_{q'})$, $q<q'$. Then $\sum_{q<q'}\Delta_{q,q'}\ge\binom p2/(12k^2)$ when $k_1,\dots,k_p\le k$,
+and the inequality is strict, since the $k$-fold Strang composition needs $k+1$ active steps of the
+outer flow. Determine the exact minimum of $\sum_{q<q'}\Delta_{q,q'}$, and of general third-order
+functionals affine in the word coefficients, under $k_1,\dots,k_p\le k$, together with the extremal
+compositions.
+\item Does a lower bound $c\,\tau^3/k^2$, uniform in the Hamiltonian steps, hold for multilevel or
+infinite-dimensional Lindblad generators $\mathcal L=\mathcal H+\mathcal D$ whose Hamiltonian group
+has incommensurate Bohr frequencies, so that the rotated dissipators
+$e^{\theta\mathcal H}\mathcal De^{-\theta\mathcal H}$ are only quasiperiodic in $\theta$ and the
+angles cannot be reduced modulo a period, or
+whose Hamiltonian is unbounded, so that they need not be uniformly bounded?
 \end{enumerate}
 \end{problem}
 
@@ -419,7 +488,7 @@ schemes of order higher than two}, Appl.\ Numer.\ Math.\ \textbf{54} (2005), 23-
 Numer.\ \textbf{33} (2024), 1--161; arXiv:2401.01722.
 
 \bibitem{ChildsLi2016} A.~M.~Childs and T.~Li, \emph{Efficient simulation of sparse Markovian quantum dynamics},
-arXiv:1611.05543, 2016.
+Quantum Inf.\ Comput.\ \textbf{17} (2017), no.~11--12, 901--947; arXiv:1611.05543.
 
 \bibitem{Chin2010MPS} S.~A.~Chin, \emph{Multi-product splitting and Runge--Kutta--Nystr\"om integrators}, Celest.\
 Mech.\ Dyn.\ Astron.\ \textbf{106} (2010), 391--406; arXiv:0809.0914.

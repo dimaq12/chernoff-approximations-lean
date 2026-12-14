@@ -49,3 +49,4 @@ import ChernoffProductNotes.InverseChernoffGeneralRichardson
 import ChernoffProductNotes.LiteralStatementBridges
 import ChernoffProductNotes.InverseChernoffDissipativeOneStep
 import ChernoffProductNotes.VedeninHypothesisOne
+import ChernoffProductNotes.GaussianMomentHankel
