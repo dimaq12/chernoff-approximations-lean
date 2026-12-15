@@ -43,7 +43,7 @@
 \subjclass[2020]{Primary 47D06; Secondary 35K15, 35R30, 65J08, 65L05, 81S22, 68V20}
 \keywords{open problems, Chernoff product formula, $C_0$-semigroups, Remizov's Problem 30, inverse problems, jet frames, splitting methods, Lindblad generators, Lean 4}
 
-\title{Three open problems in Chernoff approximation theory}
+\title[Open problems and counterexamples in Chernoff theory]{Open problems and sharp counterexamples in Chernoff approximation theory}
 \date{December 2026}
 
 \begin{document}
@@ -51,17 +51,22 @@
 \emergencystretch=4em
 
 \begin{abstract}
-We formulate three open problems, with sub-questions, on direct and inverse Chernoff
-approximation: coefficient-dependent dense subspaces and explicit Chernoff functions for large
-analytic coefficients in Remizov's Problem~30; one-step consistency from convergence rates for
-families without a uniform bound, the case of nonexpansive families being settled, without
-commutativity, with the sharp exponents $2/3$ and $1$, together with conditioning of jet frames on
-tori, in the identification of generators from Chernoff
-approximations; and convex mixtures of splittings with nonnegative coefficients, for which the
-averaged third-order defect is at least $1/(12k^2)$, with equality only for the $k$-fold Strang
-composition. Each problem is accompanied by the partial results that motivate it; some of these
-are machine-checked in Lean~4 with Mathlib. For every statement we say whether it is formalized in
-Lean, proved on paper, or supported only by numerical evidence.
+We examine three themes on direct and inverse Chernoff approximation, pairing sharp
+counterexamples and explicit constructions with the open problems that remain: (1) quantifier
+order and work-bounded exponential rates in Remizov's Problem~30, where finite point-queries
+rule out any prescribed rate on a fixed dense subspace, whereas coefficient-adapted subspaces
+and unrestricted-work Levi parametrix truncations meet the literal conditions and leave
+work-bounded exponential rates $\exp(-cW^\gamma)$ for large coefficients open; (2) inverse
+Chernoff theory, where $O(1/n)$ convergence on $D(L^2)$ forces the sharp one-step exponents
+$2/3$ and $1$ without commutativity for uniformly bounded families, fails even pointwise
+without local norm boundedness (with sharp degraded exponents $2/3-\alpha$ and $1-\alpha$ under
+$\norm{F(s)}\le Ms^{-\alpha}$), and leads to open questions on higher-order jet frames and
+conditioning on high-dimensional tori; and (3) convex mixtures of splittings with nonnegative
+dissipative steps and arbitrary real Hamiltonian steps, where the averaged third-order defect
+is at least $1/(12k^2)$ (attained only by the $k$-fold Strang composition), motivating
+multi-flow and quasiperiodic or unbounded-Hamiltonian Lindblad questions. For every statement
+we indicate whether it is formalized in Lean~4 with Mathlib, proved on paper, or supported only
+by numerical evidence.
 \end{abstract}
 
 \maketitle
@@ -71,13 +76,13 @@ Lean, proved on paper, or supported only by numerical evidence.
 Collections of open problems have long played a unifying role in operator and semigroup theory,
 clarifying where existing product-formula estimates
 reach a genuine methodological boundary (see, for instance, the recent OPSO problem list edited by
-Madou, Remizov, and Vafadar \cite{Madou2024open}). The three problems gathered in this note grew out
+Madou, Remizov, and Vafadar \cite{Madou2024open}). The three themes gathered in this note grew out
 of a series of studies combining the analysis of Chernoff product formulas with machine-checked
 proof engineering in Lean~4. In the construction of explicit Chernoff functions for
 variable-coefficient differential operators on $\UCb$, in the identification of
 generators and coefficients from Chernoff approximations, and in the analysis of splitting schemes
-with positive coefficients, formalization sharpened the boundary between what current methods prove
-and the precise analytical step that remains open.
+with positive coefficients, formalization sharpened the boundary between settled obstructions,
+sharp exponents, and the precise analytical questions that remain open.
 
 \subsection*{Verification and status conventions}
 To keep the evidentiary status of every supporting statement transparent, we state it explicitly
@@ -93,7 +98,7 @@ are called \emph{numerical}; they are not certified and are offered strictly as 
 or conjectures.
 The formal proofs belong to the Lean library \textsf{ChernoffProductNotes};
 the declarations quoted below are listed by their full names.
-The Lean sources are available at \url{https://github.com/dimaq12/chernoff-approximations-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173366}).
+The Lean sources are available at \url{https://github.com/dimaq12/chernoff-approximations-lean} (archived at \url{https://doi.org/10.5281/zenodo.25173365}).
 
 \subsection*{Overview}
 \begin{center}
@@ -101,11 +106,11 @@ The Lean sources are available at \url{https://github.com/dimaq12/chernoff-appro
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-\# & Problem & Partial result & Status\\
+\# & Theme / open question & Established result & Status\\
 \midrule
-1 & dependent subspaces in Remizov's Problem~30 & finite-reading obstruction & formalized in Lean\\
-2 & tangency from rates; jet frames on tori & exponents $2/3$ and $1$ & partly formalized\\
-3 & mixtures of positive splittings & sharp barrier $1/(12k^2)$ & formalized in Lean\\
+1 & work-bounded rates in Remizov's Problem~30 & finite-reading barrier; parametrix & partly formalized\\
+2 & one-step tangency from rates; jet frames on tori & sharp exponents $2/3-\alpha$, $1-\alpha$ & partly formalized\\
+3 & multi-flow and Lindblad positive mixtures & sharp barrier $1/(12k^2)$ & formalized in Lean\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -141,28 +146,26 @@ $C^2_{\mathrm{ucb}}(\R)=\{f\in C^2(\R):f,f''\in\UCb\}$
 $\norm c_\infty\le1$), i.e.\ $C^2_{\mathrm{ucb}}(\R)\subseteq D(A_c)$; the reverse inclusion
 $D(A_c)\subseteq C^2_{\mathrm{ucb}}(\R)$, yielding $D(A_c)=C^2_{\mathrm{ucb}}(\R)$, closedness of
 the operator $(\partial_x^2+c,C^2_{\mathrm{ucb}}(\R))$, and the fact that $C_b^\infty(\R)$ is a core
-for $A_c$, are proved on paper and not formalized). Whether allowing $D$ to adapt to $c$ rescues
-finite-reading schemes is the subject of the following conjecture.
+for $A_c$, are proved on paper and not formalized). Allowing $D$ to adapt to $c$
+removes this obstruction.
 
-\begin{conjecture}[Impossibility even on coefficient-dependent subspaces]\label{conj:7}
-Fix $t>0$. Let $S$ assign to each $c\in\UCb$ bounded linear operators $S_c(\tau)\in\mathcal L(\UCb)$,
-$\tau\ge0$, such that for each $n\ge1$ and $x\in\R$ the functional $f\mapsto(S_c(t/n)^nf)(x)$
-depends on $c$ only through finitely many adaptively queried values $c(x_j)$, where the query points
-depend on $(n,t,x)$ and on $c(x_1),\dots,c(x_{j-1})$, but not on $f$. Define the fast-convergence
-subspace (a linear subspace, by linearity of $S_c(t/n)^n-e^{tL_c}$)
-$E_c(S)=\bigl\{f\in\UCb:\exists q>1,\ \norm{S_c(t/n)^nf-e^{tL_c}f}=O(q^{-n})\bigr\}$. Then there
-exists $c\in\UCb$ with $\norm c_\infty\le\frac12$ for which $E_c(S)$ fails to be dense in $\UCb$;
-more strongly, we conjecture that $E_c(S)=\{0\}$ for a comeagre (dense $G_\delta$) set of potentials
-$c$.
-\end{conjecture}
+\begin{proposition}[Coefficient-dependent subspaces are not excluded]\label{conj:7}
+Fix $t>0$. There are bounded linear operators $S(\tau)\in\mathcal L(\UCb)$, not depending on $c$ at all, such that
+for every $c\in\UCb$ the functions $f$ with $S(t/n)^nf=e^{tL_c}f$ for all sufficiently large $n$ are dense in $\UCb$.
+\end{proposition}
+
+\noindent The idea is that $f$ may carry a rescaled copy of $e^{tL_c}f$, hidden in short intervals accumulating at the
+integers, which the powers of $S(t/n)$ read off; the proof (on paper, not formalized) is given in the companion paper
+on Problem~30.
 
 \noindent Notice that $L_c$ itself always possesses rich coefficient-adapted dense subspaces: for
 every $c\in\UCb$, both $D(L_c^\infty)=\bigcap_{k\ge 1}D(L_c^k)$ and the heat-smoothed vectors
 $\{e^{\eps L_c}g : \eps>0,\ g\in\UCb\}$ are dense in $\UCb$. Yet these vectors cannot come from any
 coefficient-free space of smooth functions: whenever $c\in\UCb$ is nowhere $C^1$, one has
 $D(L_c^2)\cap C_b^\infty(\R)=\{0\}$, as is proved on paper (indeed, if $g$ lies in the intersection, then
-$cg=L_cg-g''\in C^2$, forcing $c$ to be $C^2$ wherever $g\ne 0$). Any dense subspace of fast vectors
-must therefore encode fine roughness of $c$, which a finite-reading operator cannot sample globally.
+$cg=L_cg-g''\in C^2$, forcing $c$ to be $C^2$ wherever $g\ne 0$). Whether finite-reading
+families with uniformly bounded powers can converge geometrically on a dense subspace of $D(L_c^\infty)$ is a question
+we do not address.
 
 At the opposite regular extreme---when $a,b,c$ are real-analytic in a complex strip---geometric
 convergence in the uniform norm of $\UCb$ has so far been proved only under smallness and
@@ -182,7 +185,13 @@ $C>0$ and $q>1$ (depending on $t_0$, $T$, and the coefficients $a,b,c$) with
 \]
 \end{problem}
 
-\noindent For the model variable diffusion $a(x)=a_0+\eps\cos x$ with $\eps$ small and $b=c=0$, an
+\noindent As stated, the problem has a direct solution: truncate the Levi parametrix series for $e^{\tau L}$ after
+$\lfloor1/\tau\rfloor+1$ terms. For H\"older continuous $a$ and $b,c\in\UCb$ this is a finite sum of iterated Gaussian
+integrals, and it converges at the rate $e^{-c\,n\log n}$ in operator norm, uniformly for $t\in[t_0,T]$. Even sub-stepping
+inside one factor gives a geometric rate in $n$ on a dense subspace for smooth coefficients (see the companion paper on
+Problem~30). The substantial question is a rate $\exp(-cW^\gamma)$ in the total number $W$ of elementary steps.
+
+For the model variable diffusion $a(x)=a_0+\eps\cos x$ with $\eps$ small and $b=c=0$, an
 explicit growing-order Chernoff family achieves operator-norm geometric decay on $\UCb$. This result
 is proved on paper and only partly formalized:
 the abstract exponential-depth telescoping layer is formalized in Lean
@@ -197,10 +206,11 @@ in $L^2$ and analytic function spaces without smallness assumptions, see also Ko
 
 When Chernoff approximations $F(t/n)^n u$ are viewed from the inverse-problem standpoint---asking
 what convergence rates or finite-$n$ evaluations imply back about one-step tangency and about the
-coefficients of a differential generator---two natural open problems emerge, one operator-theoretic
-and one differential-topological.
+coefficients of a differential generator---two natural questions emerge: an operator-theoretic
+converse, which we settle below, and a differential-topological jet-frame problem on tori, which
+remains open.
 
-\subsection{Problem 2a: one-step tangency from rates}
+\subsection{One-step tangency from convergence rates}
 Fix $T>0$ and $C\ge0$. Let $L$ generate a strongly continuous semigroup $(e^{tL})_{t\ge 0}$ on a
 Banach space $X$, and let $(F(s))_{s\ge0}$ be a family with $F(0)=I$ of maps $F(s):X\to X$, each
 either a bounded linear operator or a map with Lipschitz constant at most one. In the spirit of
@@ -336,42 +346,35 @@ form in which the semigroup and its resolvent enter through their standard prope
 \lean{ChernoffProductNotes.QuantitativeNeklyudov.noncommuting_dissipative_oneStep_twoThirds}, with
 the resolvent step as \lean{ChernoffProductNotes.QuantitativeNeklyudov.yosida_precursor_defect}.
 
-\begin{problem}[One-step consistency without a uniform bound on $F(s)$]\label{prob:8a}
-Let $T>0$, let $L$ generate a $C_0$-semigroup on a Banach space $X$, and let
-$(F(s))_{s\ge0}\subset\mathcal L(X)$ be bounded linear operators with $F(0)=I$ satisfying~\eqref{eq:H}
-for some $C\ge0$, without assuming contractivity $\norm{F(s)}\le1$, uniform power-boundedness
-$\sup_{k,s}\norm{F(s)^k}<\infty$, or local uniform boundedness $\sup_{0<s\le s_0}\norm{F(s)}<\infty$.
-Without $\sup_{0<s\le s_0}\norm{F(s)}<\infty$, the uniform operator-level bounds
-$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ and $O(s)\norm f_{D(L^2)}$ fail even for a
-unitary $C_0$-group on $\ell^2(\N)=\bigoplus_{m\ge1}\C^2$: choosing block frequencies $\omega_m\to\infty$
-with $C(1+\omega_m^2)\ge2^{m+2}\max(T,1)$ and setting $F(s)$ on the $m$-th $2\times2$ block equal to
-$\frac12C(1+\omega_m^2)\bigl(\begin{array}{@{}cc@{}}0&1\\[-2pt]0&0\end{array}\bigr)$ on pairwise disjoint
-step intervals $I_m=(2^{-m-1},2^{-m})$ (and $e^{sL}$ elsewhere), nilpotency $F_m(s)^2=0$ yields~\eqref{eq:H}
-for all $n\ge1$, whereas $\sup_{0\ne f\in D(L^2)}\norm{(F(s)-e^{sL})f}/\norm f_{D(L^2)}\ge C/2$ on
-every $I_m$. (By contrast, if $s\mapsto F(s)x$ is strongly continuous on all of $X$, the
-Banach--Steinhaus theorem automatically implies $\sup_{0\le s\le s_0}\norm{F(s)}<\infty$, which is
-covered by Theorem~\ref{thm:8anoncomm}.)
-\begin{enumerate}[label=(\alph*)]
-\item \emph{(Pointwise bounds.)} Assuming $s\mapsto F(s)f$ is continuous on $[0,T]$ for each
-$f\in D(L^2)$ (which bounds $\norm{F(s)}_{D(L^2)\to X}$ but not $\norm{F(s)}_{X\to X}$, and rules out
-discontinuous nilpotent jumps as above), does \eqref{eq:H} force the pointwise estimate
-$\norm{(F(s)-e^{sL})f}=O_f(s^{2/3})$ as $s\downarrow0$ when $L$ generates a contraction semigroup,
-and $\norm{(F(s)-e^{sL})f}=O_f(s)$ when $(e^{tL})$ extends to a $C_0$-group, with the implicit
-constant allowed to depend on $f\in D(L^2)$?
-\item \emph{(Polynomial norm growth.)} Under a polynomial growth bound $\norm{F(s)}\le M s^{-\alpha}$
-($0<s\le s_0$) with $M>0$ and $0<\alpha<1$, does \eqref{eq:H} force the uniform bounds
-$\norm{(F(s)-e^{sL})f}=O(s^{2/3})\norm f_{D(L^2)}$ (for contraction semigroups) and
-$\norm{(F(s)-e^{sL})f}=O(s)\norm f_{D(L^2)}$ (for $C_0$-groups) as $s\downarrow0$---or the
-corresponding pointwise bounds $O_f(s^{2/3})$ and $O_f(s)$---beyond the direct bounds
-$O(s^{2/3-\alpha})$ ($\alpha<2/3$) and $O(s^{1-\alpha})$ from the proof of
-Theorem~\ref{thm:8anoncomm}?
-\end{enumerate}
-For bounded $L$ the operator-norm analogue holds without any norm bound on $F(s)$, with order $s^2$
-(\lean{ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_forces_quadratic_tangency}); for
-unbounded $L$ the difficulty is that~\eqref{eq:H} controls $F(s)$ only on $D(L^2)$.
-\end{problem}
+The questions left open by Theorem~\ref{thm:8anoncomm} for families without a uniform bound on $F(s)$ have negative answers.
 
-\subsection{Problem 2b: jet frames on tori}
+\begin{proposition}[One-step consistency without a uniform bound on $F(s)$]\label{prob:8a}
+There is a unitary $C_0$-group on $\ell^2(\N)=\bigoplus_{m\ge1}\C^2$ and a family $(F(s))_{s\ge0}$ of bounded operators with
+$F(0)=I$ satisfying~\eqref{eq:H}, with $s\mapsto F(s)f$ continuous on $[0,T]$ for every $f\in D(L^2)$, for which no bound
+$\norm{(F(s)-e^{sL})f}=O_f(\omega(s))$ with $\omega(s)\to0$ holds for all $f\in D(L^2)$. Under the additional condition
+$\norm{F(s)}\le Ms^{-\alpha}$ the orders $O(s^{1-\alpha})\norm f_{D(L^2)}$ for $C_0$-groups \textup{(}$0<\alpha<1$\textup{)} and
+$O(s^{2/3-\alpha})\norm f_{D(L^2)}$ for contraction semigroups \textup{(}$0<\alpha<\frac23$\textup{)}, which follow from the proof of
+Theorem~\ref{thm:8anoncomm}, cannot be improved.
+\end{proposition}
+
+\begin{proof}
+Let $I_m=[2^{-m-1},2^{-m}]$, $N=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$, $L=i\omega_m$ on the $m$-th block and
+$CW_m=2^{m+2}\max(T,1)$, $W_m=1+\omega_m^2$. Outside $I_m$ let $F=e^{sL}$ on the $m$-th block; inside $I_m$ let $F$ run
+continuously through $\rho e^{sL}$ \textup{(}$\rho$ from $1$ to $0$\textup{)}, then $\gamma N$ \textup{(}$\gamma$ from $0$ to $\beta_m$ and
+back\textup{)}, and back to $e^{sL}$. If $t/n\in I_m$, then $n\le2^{m+1}T\le\frac12CW_m$; the error on the block is at most $1$ for
+$F=\rho e^{sL}$, and for $F=\gamma N$ it is at most $\gamma+1$ for $n=1$ and equal to $1$ for $n\ge2$. With $\beta_m=\frac12CW_m$ this gives
+\eqref{eq:H}, while the one-step error divided by $W_m$ is close to $C/2$ at some $s\in I_m$; by the uniform boundedness principle
+on $D(L^2)$ no pointwise bound $O_f(\omega(s))$ can hold for all $f$. With $\beta_m=\min(M2^{\alpha m},\frac12CW_m)$ one gets
+$\norm{F(s)}\le M's^{-\alpha}$ and a one-step error of order $s^{1-\alpha}W_m$. For contraction semigroups take $L=-\mu_m$ with
+$\mu_m^3$ a large multiple of $2^m$: then $n e^{-ns\mu_m}\le(es\mu_m)^{-1}\le C(1+\mu_m^2)$ on $I_m$, and the one-step error is of order
+$s^{2/3-\alpha}W_m$.
+\end{proof}
+
+\noindent This proposition is proved on paper and not formalized. For bounded $L$ the operator-norm analogue holds without any
+norm bound on $F(s)$, with order $s^2$
+(\lean{ChernoffProductNotes.QuantitativeNeklyudov.chernoff_rate_forces_quadratic_tangency}).
+
+\subsection{Jet frames on tori}
 Let $X$ be a closed smooth $d$-manifold, set $N_d=(d+1)(d+2)/2$, and for $r\ge 1$ let $P_r(X)$ denote
 the smallest integer $K$ for which there exist smooth test functions $f_1,\dots,f_K\in C^\infty(X)$
 whose $r$-jets span the fiber $J^r_xX$ at every point $x\in X$. Having a global $2$-jet frame of size
@@ -395,7 +398,8 @@ De~Leo's frame). The remaining questions concern higher orders and quantitative 
 \begin{problem}[Higher-order jet frames and conditioning on high-dimensional tori]\label{prob:8b}
 The fiber of $r$-jets on $\T^d$ has dimension $\binom{d+r}{r}$, so that $P_r(\T^d)\ge\binom{d+r}{r}$.
 \begin{enumerate}[label=(\alph*)]
-\item For orders $r\ge3$ and dimensions $d\ge2$, determine whether $P_r(\T^d)=\binom{d+r}{r}$.
+\item Determine whether $P_r(\T^d)=\binom{d+r}{r}$ for $d=2$, $r\ge7$, and for $d\ge3$, $r\ge3$. (For $d=2$ and $3\le r\le6$ this
+follows from the $r$-free maps constructed in \cite{DeLeo2026low}.)
 \item Let $\T^d=(\R/2\pi\mathbb Z)^d$. For $f=(f_1,\dots,f_{N_d})\in C^2(\T^d,\R^{N_d})$ let
 $J_2[f](x)$ be the $N_d\times N_d$ matrix whose $m$-th row is
 $\bigl(f_m,\ \partial_1f_m,\dots,\partial_df_m,\ \partial_1^2f_m,\dots,\partial_d^2f_m,\
@@ -435,10 +439,10 @@ as approximations of $e^{\tau(A+B)}$. When $B$ generates only a semigroup, for i
 or a Lindblad dissipator, the factors $e^{b_i\tau B}$ are available, or preserve positivity, only
 for $b_i\ge0$. By the classical order barrier of Sheng \cite{Sheng1989}, Suzuki \cite{Suzuki1991},
 Goldman and Kaper \cite{GoldmanKaper1996} and Blanes and Casas \cite{BlanesCasas2005} (see
-\cite[\S2.6]{BlanesCasasMurua2024}), such a composition with all $b_i\ge0$ is not of order three. The
-same is often asserted for convex mixtures $\Phi(\tau)=\sum_rw_rS_r(\tau)$, $w_r\ge0$,
-$\sum_rw_r=1$, with a reference to the single-composition theorem \cite{Chin2010MPS,ChildsLi2016};
-but averaging can raise the order, since $\frac12(e^{\tau A}e^{\tau B}+e^{\tau B}e^{\tau A})$ is of
+\cite[\S2.6]{BlanesCasasMurua2024}), such a composition with all $b_i\ge0$ is not of order three. For
+convex mixtures $\Phi(\tau)=\sum_rw_rS_r(\tau)$, $w_r\ge0$, $\sum_rw_r=1$, with all $a_{r,i},b_{r,i}$ positive
+the barrier is also due to Sheng \cite{Sheng1989} (see also \cite{Chin2010MPS,ChildsLi2016}). Here the $a_{r,i}$ are arbitrary real numbers. The mixture
+statement is not a formal consequence of the single-composition theorem, since $\frac12(e^{\tau A}e^{\tau B}+e^{\tau B}e^{\tau A})$ is of
 order two. Let $\Delta(a,b)$ be one third of the cubic functional of Blanes and Casas, a fixed linear
 combination of the residuals of the word coefficients of $AB$, $AAB$ and $ABB$, which vanishes for
 every scheme of order three, and call a slot $i$ \emph{active} if $b_i>0$.
@@ -486,15 +490,15 @@ let $k_q=\#\{i:b_i^{(q)}>0\}$ (after merging adjacent identical
 flows) and let $\Delta_{q,q'}$ be the Blanes--Casas functional of the two-flow projection onto
 $(B_q,B_{q'})$, $q<q'$. Then $\sum_{q<q'}\Delta_{q,q'}\ge\binom p2/(12k^2)$ when $k_1,\dots,k_p\le k$,
 and the inequality is strict, since the $k$-fold Strang composition needs $k+1$ active steps of the
-outer flow. Determine the exact minimum of $\sum_{q<q'}\Delta_{q,q'}$, and of general third-order
-functionals affine in the word coefficients, under $k_1,\dots,k_p\le k$, together with the extremal
+outer flow. Determine the exact minimum of $\sum_{q<q'}\Delta_{q,q'}$ for $k\ge2$ under $k_1,\dots,k_p\le k$, together with the extremal
 compositions.
 \item Does a lower bound $c\,\tau^3/k^2$, uniform in the Hamiltonian steps, hold for multilevel or
 infinite-dimensional Lindblad generators $\mathcal L=\mathcal H+\mathcal D$ whose Hamiltonian group
 has incommensurate Bohr frequencies, so that the rotated dissipators
 $e^{\theta\mathcal H}\mathcal De^{-\theta\mathcal H}$ are only quasiperiodic in $\theta$ and the
 angles cannot be reduced modulo a period, or
-whose Hamiltonian is unbounded, so that they need not be uniformly bounded?
+whose Hamiltonian is unbounded, so that they need not be norm-differentiable in $\theta$? (Nondegeneracy at one state is not
+sufficient: by Kronecker's theorem long Hamiltonian steps act as almost independent times in different frequency components.)
 \end{enumerate}
 \end{problem}
 

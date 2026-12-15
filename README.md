@@ -5,7 +5,7 @@
 Author: Dmitry Serikov (dmitry.serikoff@gmail.com) · Repository: https://github.com/dimaq12/chernoff-approximations-lean · Zenodo DOI: [10.5281/zenodo.25173366](https://doi.org/10.5281/zenodo.25173366) (all versions: [10.5281/zenodo.25173365](https://doi.org/10.5281/zenodo.25173365))
 
 The Lean 4 library `ChernoffProductNotes` with the formalisations accompanying three papers on
-Chernoff approximations of $C_0$-semigroups and a list of open problems. Topics: Remizov's
+Chernoff approximations of $C_0$-semigroups and a companion note on open problems and sharp counterexamples. Topics: Remizov's
 Problem 30 on Chernoff approximations on $UC_b(\mathbb R)$ (an impossibility theorem for
 finite-reading schemes, the Dyson semigroup as a $C_0$-semigroup on $UC_b(\mathbb R)$ with its
 semigroup law, Lipschitz smoothing and strong continuity, and the assembly layer of an
@@ -23,7 +23,7 @@ schemes.
 | [Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients](papers/chernoff_problem30_rates.pdf) ([RU](papers/chernoff_problem30_rates_ru.pdf)) | `RemizovProblem30Core`, `RemizovProblem30HeatInputs`, `RemizovProblem30SemigroupLaw`, `RemizovProblem30UCbSemigroup`, `RemizovProblem30ExpLayer`, ... |
 | [Identification of differential operators from Chernoff approximations](papers/inverse_chernoff_identification.pdf) ([RU](papers/inverse_chernoff_identification_ru.pdf)) | `InverseChernoffFullTheorem`, `InverseChernoffDuhamelBias`, `InverseChernoffQuantitativeNeklyudov`, ... |
 | [A sharp order barrier for convex mixtures of positive splittings, with a qubit Lindblad example](papers/positivity_mixture_barrier_lindblad.pdf) ([RU](papers/positivity_mixture_barrier_lindblad_ru.pdf)) | `PositivityMixtureStrangSharpnessAndLindbladBarrier`, `ChernoffPositivityOrderBarrier` |
-| [Three open problems in Chernoff approximation theory](papers/open_problems_chernoff_approximations.pdf) ([RU](papers/open_problems_chernoff_approximations_ru.pdf)) | |
+| [Open problems and sharp counterexamples in Chernoff approximation theory](papers/open_problems_chernoff_approximations.pdf) ([RU](papers/open_problems_chernoff_approximations_ru.pdf)) | |
 
 Each paper has a table mapping its formalised statements to Lean declarations. The material of
 each paper is also available in smaller repositories containing only the modules needed
